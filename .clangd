@@ -1,0 +1,9 @@
+Hover:
+    ShowAKA: Yes
+Diagnostics:
+    UnusedIncludes: None                # IWYU is currently being used instead
+    Suppress: [
+        '-Wunused-function'             # suppresses false positives when external functions are overloaded
+    ]
+    ClangTidy:
+        FastCheckFilter: None           # use 'Strict' to accelerate clangd

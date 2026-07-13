@@ -1,0 +1,2 @@
+threshold,true_level_max,true_level_w_avg,rpn_length_max,rpn_length_w_avg,true_octree_size_mb,nodes_num,leaves_num,voxel_tree_constr (us),pruning (us),pruning_per_node (ns),avg_us_render_per_pixel,avg_us_trav,avg_us_bisect,avg_trav_voxels,avg_iters,ray_complexity_avg
+0,7,3.25333,166,0.302518,2.42014,213001,186376,475399,432190,2029.05,9.89022,0,0,16.8479,10.4241,12.1398

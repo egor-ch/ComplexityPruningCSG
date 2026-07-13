@@ -1,0 +1,45 @@
+[
+
+# libc++
+{ ref: "/usr/local/share/include-what-you-use/libcxx.imp" },
+{ ref: "iwyu/libcxx.imp" },
+
+# Boost
+{ ref: "/usr/local/share/include-what-you-use/boost-1.75-all-private.imp" },
+{ ref: "iwyu/boost-preprocessor.imp" },
+
+# gtest
+{ include: [ "@<gtest/gtest-.*>", private, "<gtest/gtest.h>", public ] },
+{ symbol: [ "std::allocator", private, "<gtest/gtest.h>", public ] },
+
+# yaml
+{ include: [ "@<yaml-cpp/.*>", private, "<yaml-cpp/yaml.h>", public ] },
+
+# Eigen (according to https://eigen.tuxfamily.org/dox/group__QuickRefPage.html)
+{ include: [ "@<Eigen/src/Core/.*>", private, "<Eigen/Core>", public ] },
+{ include: [ "@<Eigen/src/Geometry/.*>", private, "<Eigen/Geometry>", public ] },
+{ include: [ "@<Eigen/src/LU/.*>", private, "<Eigen/LU>", public ] },
+{ include: [ "@<Eigen/src/Cholesky/.*>", private, "<Eigen/Cholesky>", public ] },
+{ include: [ "@<Eigen/src/Householder/.*>", private, "<Eigen/Householder>", public ] },
+{ include: [ "@<Eigen/src/SVD/.*>", private, "<Eigen/SVD>", public ] },
+{ include: [ "@<Eigen/src/QR/.*>", private, "<Eigen/QR>", public ] },
+{ include: [ "@<Eigen/src/Eigenvalues/.*>", private, "<Eigen/Eigenvalues>", public ] },
+{ include: [ "@<Eigen/src/SparseCore/.*>", private, "<Eigen/SparseCore>", public ] },
+{ include: [ "@<Eigen/src/SparseCholesky/.*>", private, "<Eigen/SparseCholesky>", public ] },
+{ include: [ "@\"util/_eigen_.*plugin.h\"", private, "\"util/eigen_plugins.hpp\"", public ] },
+
+# To temporary fix the current IWYU bug with `operator*` defined in macro
+# https://github.com/include-what-you-use/include-what-you-use/issues/1122
+{ include: [ "\"src/Core/ArrayBase.h\"", private, "<Eigen/Core>", public ] },
+
+# Eigen unsupported
+{ include: [ "@<unsupported/Eigen/CXX11/src/Tensor/.*>", private, "<unsupported/Eigen/CXX11/Tensor>", public ] },
+{ include: [ "@<unsupported/Eigen/CXX11/src/util/.*>", private, "<unsupported/Eigen/CXX11/Tensor>", public ] },
+
+# HPX
+{ ref: "iwyu/hpx.imp" },
+
+# ranges-v3
+{ ref: "iwyu/ranges-v3.imp" },
+
+]

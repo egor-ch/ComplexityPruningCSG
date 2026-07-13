@@ -1,0 +1,26 @@
+# Build
+build*/
+cmake-build*/
+CMakeUserPresets.json
+download/
+
+# Python environments / caches
+*env/
+.venv/
+__pycache__/
+*.pyc
+
+# Local agent conventions (not for publication)
+CLAUDE.md
+
+# Editor / OS
+.DS_Store
+*.swp
+*~
+
+# Coverage / analysis
+*.gcov
+*.a1
+
+# Large raw outputs (regenerated from benchmarks)
+*.ppm

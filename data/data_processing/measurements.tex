@@ -1,0 +1,108 @@
+\newlength{\midgap}
+\setlength{\midgap}{0.5em}
+
+\newlength{\halfresultwidth}
+\setlength{\halfresultwidth}{%
+  \dimexpr(\textwidth-\arrayrulewidth-2\midgap)/2\relax%
+}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\caption{\added{Effect of the complexity threshold $L_t$ on hierarchy size and runtime at fixed maximum depth $K_{\max}=10$. For each scene, the table reports the resulting maximum residual complexity $\tilde{L}$, index storage $M$, number of leaves, construction time $T_c$, average query time $\bar{T}$, and average rendering time per pixel $\bar{T}_r$. The case $L_t=\infty$ denotes the original unpruned evaluation, for which hierarchy-dependent quantities are not reported. Bold values mark the best runtime within each scene.}}
+\label{tab:fit}
+
+\begin{tabular}{@{}p{\halfresultwidth}@{\hspace{\midgap}}|@{\hspace{\midgap}}p{\halfresultwidth}@{}}
+
+\begin{minipage}[t]{\linewidth}
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\hline
+{\boldmath\bfseries Scene} &
+{\boldmath\bfseries $L_t$} &
+{\boldmath\bfseries $\tilde{L}$} &
+{\boldmath\bfseries $M$, MB} &
+{\boldmath\bfseries Leaves} &
+{\boldmath\bfseries $T_c$, ms} &
+{\boldmath\bfseries $\bar{T}$, ns} &
+{\boldmath\bfseries $\bar{T}_r$, $\mu$s} \\
+\hline
+\textit{Gears} & 64 & 64 & 0.01 & 148 & 1.93 & 253.14 & 16.90 \\
+\textit{} & 32 & 32 & 0.01 & 442 & 2.86 & 120.10 & 8.81 \\
+\textit{} & 16 & 16 & 0.03 & 1,471 & 5.05 & 61.41 & 3.53 \\
+\textit{} & 8 & 8 & 0.05 & 6,000 & 10.16 & 45.29 & 2.30 \\
+\textit{} & 4 & 5 & 0.32 & 85,338 & 67.49 & \textbf{42.49} & 1.80 \\
+\textit{} & 2 & 5 & 1.79 & 598,137 & 348.62 & 44.29 & \textbf{1.77} \\
+\textit{} & 0 & 5 & 7.70 & 3,874,172 & 1848.58 & 46.49 & 2.03 \\
+\textit{} & $\infty$ & -- & -- & -- & -- & 11599.10 & 220.74 \\
+\hline
+\textit{Molecule} & 64 & 63 & 0.05 & 841 & 18.43 & 430.88 & 32.33 \\
+\textit{} & 32 & 31 & 0.06 & 1,849 & 22.27 & 218.77 & 19.70 \\
+\textit{} & 16 & 15 & 0.06 & 3,991 & 26.07 & 119.88 & 10.68 \\
+\textit{} & 8 & 7 & 0.08 & 9,528 & 32.14 & 86.79 & 7.23 \\
+\textit{} & 4 & 5 & 0.16 & 32,145 & 51.19 & 74.13 & 5.26 \\
+\textit{} & 2 & 5 & 1.74 & 539,120 & 334.58 & \textbf{70.16} & \textbf{4.64} \\
+\textit{} & 0 & 5 & 15.68 & 9,122,485 & 4209.32 & 72.55 & 6.35 \\
+\textit{} & $\infty$ & -- & -- & -- & -- & 39370.60 & 2420.74 \\
+\hline
+\textit{Trees} & 64 & 61 & 0.04 & 631 & 8.26 & 322.54 & 12.00 \\
+\textit{} & 32 & 31 & 0.05 & 1,793 & 13.32 & 197.18 & 6.43 \\
+\textit{} & 16 & 15 & 0.07 & 5,559 & 20.47 & 124.53 & 4.01 \\
+\textit{} & 8 & 11 & 0.15 & 22,723 & 40.93 & 95.39 & 2.73 \\
+\textit{} & 4 & 11 & 0.63 & 155,492 & 130.49 & \textbf{63.83} & 2.39 \\
+\textit{} & 2 & 11 & 2.85 & 943,916 & 551.81 & 65.21 & \textbf{1.78} \\
+\textit{} & 0 & 11 & 16.04 & 9,017,338 & 3741.05 & 72.98 & 2.41 \\
+\textit{} & $\infty$ & -- & -- & -- & -- & 48837.20 & 944.47 \\
+\hline
+\end{tabular*}
+\end{minipage}
+
+&
+
+\begin{minipage}[t]{\linewidth}
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\hline
+{\boldmath\bfseries Scene} &
+{\boldmath\bfseries $L_t$} &
+{\boldmath\bfseries $\tilde{L}$} &
+{\boldmath\bfseries $M$, MB} &
+{\boldmath\bfseries Leaves} &
+{\boldmath\bfseries $T_c$, ms} &
+{\boldmath\bfseries $\bar{T}$, ns} &
+{\boldmath\bfseries $\bar{T}_r$, $\mu$s} \\
+\hline
+\textit{ManySpheres} & 64 & 61 & 0.16 & 2,696 & 44.32 & 618.95 & 44.85 \\
+\textit{} & 32 & 31 & 0.15 & 3,669 & 47.55 & 403.89 & 29.53 \\
+\textit{} & 16 & 15 & 0.15 & 3,942 & 46.99 & 359.76 & 19.09 \\
+\textit{} & 8 & 7 & 0.18 & 19,468 & 69.88 & 199.68 & 11.32 \\
+\textit{} & 4 & 3 & 0.20 & 34,070 & 79.64 & \textbf{173.48} & 7.97 \\
+\textit{} & 2 & 1 & 0.30 & 126,491 & 136.48 & 179.63 & \textbf{6.37} \\
+\textit{} & 0 & 1 & 107.04 & 65,688,288 & 30175.66 & 331.79 & 8.02 \\
+\textit{} & $\infty$ & -- & -- & -- & -- & 109000.00 & 9709.60 \\
+\hline
+\textit{ManyGears} & 64 & 63 & 0.36 & 9,136 & 209.00 & 57.91 & 27.27 \\
+\textit{} & 32 & 31 & 0.61 & 25,068 & 258.71 & 49.13 & 17.04 \\
+\textit{} & 16 & 15 & 0.93 & 69,672 & 339.98 & 46.63 & 7.95 \\
+\textit{} & 8 & 11 & 1.54 & 196,736 & 480.72 & 44.65 & 6.61 \\
+\textit{} & 4 & 11 & 2.04 & 289,864 & 556.13 & \textbf{44.34} & 6.38 \\
+\textit{} & 2 & 11 & 2.18 & 323,828 & 577.73 & 44.85 & \textbf{6.36} \\
+\textit{} & 0 & 11 & 2.39 & 453,160 & 626.95 & 44.50 & 6.40 \\
+\textit{} & $\infty$ & -- & -- & -- & -- & 871698.00 & 35693.20 \\
+\hline
+\textit{Monument} & 64 & 75 & 1.19 & 16,304 & 293.20 & 276.12 & 26.26 \\
+\textit{} & 32 & 75 & 2.57 & 66,375 & 447.51 & 152.58 & 16.28 \\
+\textit{} & 16 & 75 & 6.02 & 289,794 & 845.19 & 112.03 & 11.22 \\
+\textit{} & 8 & 75 & 11.22 & 879,397 & 1496.32 & 88.27 & 8.90 \\
+\textit{} & 4 & 75 & 18.03 & 2,433,131 & 2617.62 & 82.04 & 8.07 \\
+\textit{} & 2 & 75 & 31.37 & 6,109,678 & 4677.62 & \textbf{79.50} & \textbf{7.98} \\
+\textit{} & 0 & 75 & 50.06 & 15,905,870 & 8811.33 & 82.64 & 8.71 \\
+\textit{} & $\infty$ & -- & -- & -- & -- & 1337820.00 & 50513.60 \\
+\hline
+\end{tabular*}
+\end{minipage}
+
+\end{tabular}
+\end{table*}

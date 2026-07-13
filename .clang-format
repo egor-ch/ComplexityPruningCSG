@@ -1,0 +1,55 @@
+BasedOnStyle: Google
+AccessModifierOffset: -4
+AlignAfterOpenBracket: AlwaysBreak
+ColumnLimit: 100
+IncludeIsMainRegex: '([-_](test|bench))?$'
+IndentWidth: 4
+SeparateDefinitionBlocks: Always
+SpaceAfterTemplateKeyword: false
+SpacesBeforeTrailingComments: 1
+Standard: Latest
+QualifierAlignment: Custom  # Experimental
+QualifierOrder: [inline, static, constexpr, const, volatile, type]
+IncludeCategories:
+  - Regex:           '^<boost/.*'
+    Priority:        3
+  - Regex:           '^<Eigen/.*'
+    Priority:        4
+  - Regex:           '^<unsupported/Eigen/.*'
+    Priority:        4
+  - Regex:           '"util/eigen_plugins.hpp"'
+    Priority:        4
+  - Regex:           '^<hpx/.*'
+    Priority:        5
+  - Regex:           '^<range/v3/.*'
+    Priority:        18
+  - Regex:           '^<concepts/.*' # part of ranges-v3
+    Priority:        18
+  - Regex:           '^<meta/.*'     # part of ranges-v3
+    Priority:        18
+  - Regex:           '^<fmt/.*'
+    Priority:        19
+  - Regex:           '^<yaml-cpp/.*'
+    Priority:        19
+  - Regex:           '^"util/.*'
+    Priority:        20
+  - Regex:           '^"wlt/container/.*'
+    Priority:        21
+  - Regex:           '^"wlt/discrete/.*'
+    Priority:        22
+  - Regex:           '^"wlt/geometry/.*'
+    Priority:        23
+  - Regex:           '^"wlt/operator/.*'
+    Priority:        24
+  - Regex:           '^"wlt/problem/.*'
+    Priority:        25
+  - Regex:           '^"wlt/resource/.*'
+    Priority:        26
+  - Regex:           '^"wlt/solution/.*'
+    Priority:        27
+  - Regex:           '^"wlt/solver/.*'
+    Priority:        28
+  - Regex:           '^<.*\.h>' # C system headers + gtest + benchmark
+    Priority:        1
+  - Regex:           '^<' # C++ standard library headers
+    Priority:        2

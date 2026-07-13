@@ -1,0 +1,94 @@
+Checks: [
+    -*,
+    boost-*,
+    bugprone-*,
+    cert-*,
+    clang-analyzer-*,
+    cppcoreguidelines-*,
+    google-*,
+    hicpp-*,
+    misc-*,
+    modernize-*,
+    performance-*,
+    portability-*,
+    readability-*,
+    #
+    # 1. Provide a rationale for excluding specific checks.
+    # 2. Follow alphabetical order.
+    #
+    -bugprone-exception-escape,                               # allow throwing exceptions everywhere in the code
+    -cert-dcl16-c,                                            # = readability-uppercase-literal-suffix
+    -cert-dcl37-c,                                            # = bugprone-reserved-identifier
+    -cert-dcl51-cpp,                                          # = bugprone-reserved-identifier
+    -cert-err58-cpp,                                          # allow throwing exceptions before main()
+    -cppcoreguidelines-avoid-const-or-ref-data-members,       # allow reference data members
+    -cppcoreguidelines-avoid-magic-numbers,                   # = readability-magic-numbers
+    -cppcoreguidelines-macro-usage,                           # incompatible with src/util/macros.hpp
+    -cppcoreguidelines-pro-bounds-constant-array-index,       # allow access to array elements by index in loops
+    -google-readability-casting,                              # covered by -Wold-style-cast and gives false positive
+    -hicpp-explicit-conversions,                              # = google-explicit-constructor
+    -hicpp-member-init,                                       # = cppcoreguidelines-pro-type-member-init
+    -hicpp-no-array-decay,                                    # = cppcoreguidelines-pro-bounds-array-to-pointer-decay
+    -hicpp-special-member-functions,                          # = cppcoreguidelines-special-member-functions
+    -misc-include-cleaner,                                    # not mature enough to replace IWYU
+    -modernize-use-designated-initializers,                   # compliance makes too much noise
+    -modernize-use-nodiscard,                                 # compliance makes too much noise
+    -modernize-use-trailing-return-type,                      # stylistic choice
+    -readability-math-missing-parentheses,                    # avoid extra parentheses
+]
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*'
+FormatStyle: none
+CheckOptions:
+#
+# Fine-tuning of specific checks
+#
+    bugprone-unused-local-non-trivial-variable.IncludeTypes:            '.*'
+    bugprone-unused-local-non-trivial-variable.ExcludeTypes:            'std::lock_guard;std::scoped_lock;std::unique_lock;std::shared_lock'
+    cppcoreguidelines-rvalue-reference-param-not-moved.IgnoreUnnamedParams: true
+    cppcoreguidelines-special-member-functions.AllowSoleDefaultDtor:    true
+    misc-non-private-member-variables-in-classes.IgnoreClassesWithAllMemberVariablesBeingPublic: true
+    hicpp-signed-bitwise.IgnorePositiveIntegerLiterals:                 true
+    readability-identifier-length.IgnoredVariableNames:                 '_'
+    readability-implicit-bool-conversion.AllowIntegerConditions:        true
+    readability-implicit-bool-conversion.AllowPointerConditions:        true
+    readability-magic-numbers.IgnoredFloatingPointValues:               '0.5;1.0;2.0;'
+    readability-function-cognitive-complexity.IgnoreMacros:             true
+    readability-operators-representation.BinaryOperators:               '&&;&=;&;|;~;!;!=;||;|=;^;^='
+#
+# Naming convention
+#
+## Types
+    readability-identifier-naming.ClassCase:                            CamelCase
+    readability-identifier-naming.StructCase:                           CamelCase
+    readability-identifier-naming.ConceptCase:                          CamelCase
+    readability-identifier-naming.EnumCase:                             CamelCase
+    readability-identifier-naming.UnionCase:                            CamelCase
+    readability-identifier-naming.TypeAliasCase:                        CamelCase
+    readability-identifier-naming.TypedefCase:                          CamelCase
+    readability-identifier-naming.TemplateParameterCase:                CamelCase
+    readability-identifier-naming.TypeTemplateParameterCase:            CamelCase
+## Variables, functions, and namespaces
+    readability-identifier-naming.ValueTemplateParameterCase:           lower_case
+    readability-identifier-naming.NamespaceCase:                        lower_case
+    readability-identifier-naming.FunctionCase:                         lower_case
+    readability-identifier-naming.ClassMemberCase:                      lower_case
+    readability-identifier-naming.ClassMethodCase:                      lower_case
+    readability-identifier-naming.VariableCase:                         lower_case
+    readability-identifier-naming.LocalVariableCase:                    lower_case
+    readability-identifier-naming.ParameterCase:                        lower_case
+    readability-identifier-naming.PrivateMemberCase:                    lower_case
+    readability-identifier-naming.ProtectedMemberCase:                  lower_case
+    readability-identifier-naming.PrivateMemberSuffix:                  _
+    readability-identifier-naming.ProtectedMemberSuffix:                _
+## Macros
+    readability-identifier-naming.MacroDefinitionCase:                  UPPER_CASE
+    readability-identifier-naming.MacroDefinitionPrefix:                WLT_
+    readability-identifier-naming.MacroDefinitionIgnoredRegexp:         'PAWEMM_.*_HPP'
+## Constants
+    readability-identifier-naming.ConstantCase:                         lower_case
+    readability-identifier-naming.ClassConstantCase:                    lower_case
+    readability-identifier-naming.EnumConstantCase:                     lower_case
+    readability-identifier-naming.ConstexprVariableCase:                lower_case
+    readability-identifier-naming.GlobalConstantCase:                   CamelCase
+    readability-identifier-naming.GlobalConstantPrefix:                 k

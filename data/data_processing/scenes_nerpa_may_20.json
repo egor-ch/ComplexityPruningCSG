@@ -1,0 +1,56 @@
+[
+    {
+        "name" : "Gears",
+        "legend_name" : "Gears",
+        "rpn_length" : 506,
+        "primitives" : 252,
+        "eval, ns" : 11599.1,
+        "render_Bisection, us" : 220.737,
+        "render_Lipschitz, us" : 119.916
+    },
+    {
+        "name" : "LipschitzMolecule",
+        "legend_name" : "Molecule",
+        "rpn_length" : 2001,
+        "primitives" : 1001,
+        "eval, ns" : 39370.6,
+        "render_Bisection, us" : 2420.74,
+        "render_Lipschitz, us" : 923.448
+    },
+    {
+        "name" : "LipschitzTrees",
+        "legend_name" : "Trees",
+        "rpn_length" : 2231,
+        "primitives" : 1116,
+        "eval, ns" : 48837.2,
+        "render_Bisection, us" : 944.468,
+        "render_Lipschitz, us" : 635.583
+    },
+    {
+        "name" : "ManySpheres",
+        "legend_name" : "ManySpheres",
+        "rpn_length" : 5487,
+        "primitives" : 2744,
+        "eval, ns" : 109000,
+        "render_Bisection, us" : 9709.6,
+        "render_Lipschitz, us" : 3998.46
+    },
+    {
+        "name" : "ManyGears",
+        "legend_name" : "ManyGears",
+        "rpn_length" : 30128,
+        "primitives" : 15004,
+        "eval, ns" : 871698,
+        "render_Bisection, us" : 35693.2,
+        "render_Lipschitz, us" : 19722.7
+    },
+    {
+        "name" : "LipschitzMonument",
+        "legend_name" : "Monument",
+        "rpn_length" : 38039,
+        "primitives" : 18800,
+        "eval, ns" : 1.33782e+06,
+        "render_Bisection, us" : 50513.6,
+        "render_Lipschitz, us" : 33287.6
+    }
+]
