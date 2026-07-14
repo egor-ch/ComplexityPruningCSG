@@ -1,5 +1,5 @@
-#ifndef SAFREP_SRC_ARITHMETIC_REVAA_REVAF_HPP
-#define SAFREP_SRC_ARITHMETIC_REVAA_REVAF_HPP
+#ifndef CSGP_SRC_ARITHMETIC_REVAA_REVAF_HPP
+#define CSGP_SRC_ARITHMETIC_REVAA_REVAF_HPP
 
 #include <array>
 #include <cmath>
@@ -242,7 +242,6 @@ inline RevAF pow(const RevAF& rev_af, int degree) {
     // if (degree < 0) {
     //     throw std::invalid_argument("Negative degree not supported");
     // }
-    // if (degree == 0) return MixedF(1.0);
     // if (degree == 1) return mixed_f;
 
     // double a = mixed_f.lower();
@@ -280,7 +279,6 @@ inline RevAF pow(const RevAF& rev_af, int degree) {
 
     // const IF interval = pow(mixed_f.args().interval, degree);
 
-    // return MixedF(mixed_f, alpha, dzeta, delta, interval);
 
     if (degree == 0) return RevAF(1.0);
     if (degree == 1) return rev_af;
@@ -398,4 +396,4 @@ inline RevAF max(const RevAF& lhs, const RevAF& rhs) {
 
 } // namespace arithmetic
 
-#endif // SAFREP_SRC_ARITHMETIC_REVAA_REVAF_HPP
+#endif // CSGP_SRC_ARITHMETIC_REVAA_REVAF_HPP

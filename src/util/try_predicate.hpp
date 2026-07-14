@@ -1,5 +1,5 @@
-#ifndef PAWEMM_SRC_UTIL_TRY_PREDICATE_HPP
-#define PAWEMM_SRC_UTIL_TRY_PREDICATE_HPP
+#ifndef CSGP_SRC_UTIL_TRY_PREDICATE_HPP
+#define CSGP_SRC_UTIL_TRY_PREDICATE_HPP
 
 #include <concepts> // for predicate
 #include <utility>  // for forward
@@ -26,4 +26,4 @@ constexpr bool try_predicate(Func&& /*unused*/, Args&&... /*unused*/) noexcept {
 
 } // namespace util
 
-#endif // PAWEMM_SRC_UTIL_TRY_PREDICATE_HPP
+#endif // CSGP_SRC_UTIL_TRY_PREDICATE_HPP

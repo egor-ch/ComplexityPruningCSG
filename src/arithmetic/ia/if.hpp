@@ -1,5 +1,5 @@
-#ifndef SAFREP_SRC_ARITHMETIC_IA_IF_HPP
-#define SAFREP_SRC_ARITHMETIC_IA_IF_HPP
+#ifndef CSGP_SRC_ARITHMETIC_IA_IF_HPP
+#define CSGP_SRC_ARITHMETIC_IA_IF_HPP
 
 #include <iostream>
 
@@ -64,4 +64,4 @@ inline std::ostream& operator<<(std::ostream& os, const IF& if_) {
 //         internal::scalar_product_op<A, B>>> : NumericProductImpl<A, B> {};
 // } // namespace Eigen
 
-#endif // SAFREP_SRC_ARITHMETIC_IA_IF_HPP
+#endif // CSGP_SRC_ARITHMETIC_IA_IF_HPP

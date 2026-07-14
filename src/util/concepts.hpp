@@ -1,5 +1,5 @@
-#ifndef PAWEMM_SRC_UTIL_CONCEPTS_HPP
-#define PAWEMM_SRC_UTIL_CONCEPTS_HPP
+#ifndef CSGP_SRC_UTIL_CONCEPTS_HPP
+#define CSGP_SRC_UTIL_CONCEPTS_HPP
 
 #include <concepts> // for convertible_to, derived_from, same_as
 #include <ostream>  // for ostream
@@ -35,4 +35,4 @@ concept InstantiationOf = detail::is_instantiation_of<T, Template>;
 
 } // namespace util
 
-#endif // PAWEMM_SRC_UTIL_CONCEPTS_HPP
+#endif // CSGP_SRC_UTIL_CONCEPTS_HPP

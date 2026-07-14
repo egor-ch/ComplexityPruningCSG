@@ -36,8 +36,6 @@
 { include: [ "@<unsupported/Eigen/CXX11/src/Tensor/.*>", private, "<unsupported/Eigen/CXX11/Tensor>", public ] },
 { include: [ "@<unsupported/Eigen/CXX11/src/util/.*>", private, "<unsupported/Eigen/CXX11/Tensor>", public ] },
 
-# HPX
-{ ref: "iwyu/hpx.imp" },
 
 # ranges-v3
 { ref: "iwyu/ranges-v3.imp" },

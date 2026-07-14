@@ -1,8 +1,8 @@
-#ifndef SAFREP_SRC_RENDERER_SHADING_HPP
-#define SAFREP_SRC_RENDERER_SHADING_HPP
+#ifndef CSGP_SRC_RENDERER_SHADING_HPP
+#define CSGP_SRC_RENDERER_SHADING_HPP
 
 namespace renderer {
         enum class ShadingMethod { Evaluation, Presentation };
 } // namespace renderer
 
-#endif // SAFREP_SRC_RENDERER_SHADING_HPP
+#endif // CSGP_SRC_RENDERER_SHADING_HPP

@@ -6,25 +6,24 @@ from conan.tools.cmake import CMakeToolchain, CMake, cmake_layout
 required_conan_version = ">=2.0"
 
 
-class WLTConan(ConanFile):
+class CsgpConan(ConanFile):
     """Specific Conan options and methods."""
-    _cmake_project = 'wlt'
+    _cmake_project = 'csgp'
     _cmake_values = ['on', 'off']
 
     settings = 'os', 'compiler', 'build_type', 'arch'
     generators = 'CMakeDeps'
 
     requires = 'eigen/[>=3.4]', 'fmt/[>=11.0]', 'range-v3/[>=0.12]', 'yaml-cpp/[>=0.8]'
-    test_requires = 'gtest/[>=1.15 <2]', 'benchmark/[>=1.8]'
+    test_requires = 'gtest/[>=1.15 <2]'
     tool_requires = 'cmake/[>=3.18]'
 
     _cmake_default_options = {
         'check': 'on',
-        'build': 'on',
         'documentation': 'off',
         'test': 'on',
         'coverage': 'off',
-        'benchmark': 'off',
+        'benchmark': 'on',
         'warn_as_error': 'off',
         'march_native': 'on',
         'build_analysis': 'off',
@@ -60,6 +59,6 @@ class WLTConan(ConanFile):
         if self.options.test:
             cmake.test(target='coverage' if self.options.coverage else None)
         if self.options.benchmark:
-            cmake.test(target='benchmarks')
+            cmake.build(target='benchmarks')
         if self.options.build_analysis:
             cmake.test(target='build_analysis')

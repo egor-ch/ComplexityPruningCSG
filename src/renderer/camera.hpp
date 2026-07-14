@@ -1,5 +1,5 @@
-#ifndef SAFREP_SRC_RENDERER_CAMERA_HPP
-#define SAFREP_SRC_RENDERER_CAMERA_HPP
+#ifndef CSGP_SRC_RENDERER_CAMERA_HPP
+#define CSGP_SRC_RENDERER_CAMERA_HPP
 
 #include <algorithm>
 #include <chrono>
@@ -571,4 +571,4 @@ private:
 };
 } // namespace renderer
 
-#endif // SAFREP_SRC_RENDERER_CAMERA_HPP
+#endif // CSGP_SRC_RENDERER_CAMERA_HPP

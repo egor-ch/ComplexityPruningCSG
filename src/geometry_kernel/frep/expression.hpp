@@ -1,5 +1,5 @@
-#ifndef SAFREP_SRC_FREP_TREE_EXPRESSION_HPP
-#define SAFREP_SRC_FREP_TREE_EXPRESSION_HPP
+#ifndef CSGP_SRC_FREP_TREE_EXPRESSION_HPP
+#define CSGP_SRC_FREP_TREE_EXPRESSION_HPP
 
 #include <cxxabi.h>
 
@@ -1708,4 +1708,4 @@ struct ChangeMaterial {
 
 } // namespace geometry_kernel
 
-#endif // SAFREP_SRC_FREP_TREE_EXPRESSION_HPP
+#endif // CSGP_SRC_FREP_TREE_EXPRESSION_HPP

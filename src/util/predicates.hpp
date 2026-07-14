@@ -1,5 +1,5 @@
-#ifndef PAWEMM_SRC_UTIL_PREDICATES_HPP
-#define PAWEMM_SRC_UTIL_PREDICATES_HPP
+#ifndef CSGP_SRC_UTIL_PREDICATES_HPP
+#define CSGP_SRC_UTIL_PREDICATES_HPP
 
 /// General-purpose predicates.
 namespace util::predicate {
@@ -23,4 +23,4 @@ inline constexpr auto all_equal = []<class... Args>(const Args&... args) {
 
 } // namespace util::predicate
 
-#endif // PAWEMM_SRC_UTIL_PREDICATES_HPP
+#endif // CSGP_SRC_UTIL_PREDICATES_HPP

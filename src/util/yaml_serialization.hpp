@@ -1,5 +1,5 @@
-#ifndef PAWEMM_SRC_UTIL_YAML_SERIALIZATION_HPP
-#define PAWEMM_SRC_UTIL_YAML_SERIALIZATION_HPP
+#ifndef CSGP_SRC_UTIL_YAML_SERIALIZATION_HPP
+#define CSGP_SRC_UTIL_YAML_SERIALIZATION_HPP
 
 #include <algorithm> // for for_each
 #include <cstddef>   // for size_t
@@ -53,4 +53,4 @@ struct convert<std::deque<T, Allocator>> {
 
 } // namespace YAML
 
-#endif // PAWEMM_SRC_UTIL_YAML_SERIALIZATION_HPP
+#endif // CSGP_SRC_UTIL_YAML_SERIALIZATION_HPP

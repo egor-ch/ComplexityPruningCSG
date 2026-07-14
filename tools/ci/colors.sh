@@ -13,7 +13,7 @@ declare -xr MAGENTA='\033[1;35m'
 declare -xr CYAN='\033[1;36m'
 declare -xr WHITE='\033[1;97m'      # for information
 declare -xr NC='\033[0m'
-declare -xr PROJECT='PAWEMM'
+declare -xr PROJECT='CSGP'
 
 declare -i wlt_error=1
 declare -i wlt_verbose=0

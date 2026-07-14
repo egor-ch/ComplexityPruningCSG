@@ -1,5 +1,5 @@
-#ifndef PAWEMM_SRC_UTIL_FUNCTION_TRAITS_HPP
-#define PAWEMM_SRC_UTIL_FUNCTION_TRAITS_HPP
+#ifndef CSGP_SRC_UTIL_FUNCTION_TRAITS_HPP
+#define CSGP_SRC_UTIL_FUNCTION_TRAITS_HPP
 
 #include <cstddef>     // for size_t
 #include <type_traits> // for is_same, type_identity
@@ -72,4 +72,4 @@ struct FunctionTraits<F> : FunctionTraits<decltype(&F::operator())> {};
 
 } // namespace util
 
-#endif // PAWEMM_SRC_UTIL_FUNCTION_TRAITS_HPP
+#endif // CSGP_SRC_UTIL_FUNCTION_TRAITS_HPP

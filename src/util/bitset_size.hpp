@@ -1,5 +1,5 @@
-#ifndef PAWEMM_SRC_UTIL_BITSET_SIZE_HPP
-#define PAWEMM_SRC_UTIL_BITSET_SIZE_HPP
+#ifndef CSGP_SRC_UTIL_BITSET_SIZE_HPP
+#define CSGP_SRC_UTIL_BITSET_SIZE_HPP
 
 #include <bitset>      // for bitset
 #include <cstddef>     // for size_t
@@ -23,4 +23,4 @@ inline constexpr std::size_t bitset_size_v = BitsetSize<T>::value;
 
 } // namespace util
 
-#endif // PAWEMM_SRC_UTIL_BITSET_SIZE_HPP
+#endif // CSGP_SRC_UTIL_BITSET_SIZE_HPP

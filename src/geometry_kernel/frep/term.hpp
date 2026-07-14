@@ -1,5 +1,5 @@
-#ifndef SAFREP_SRC_GEOMETRY_KERNEL_FREP_TERM_HPP
-#define SAFREP_SRC_GEOMETRY_KERNEL_FREP_TERM_HPP
+#ifndef CSGP_SRC_GEOMETRY_KERNEL_FREP_TERM_HPP
+#define CSGP_SRC_GEOMETRY_KERNEL_FREP_TERM_HPP
 
 #include <iostream>
 #include <memory>
@@ -76,4 +76,4 @@ std::ostream& operator<<(std::ostream& os, const Term<RetT, dim>& term) {
 }
 } // namespace geometry_kernel
 
-#endif // SAFREP_SRC_GEOMETRY_KERNEL_FREP_TERM_HPP
+#endif // CSGP_SRC_GEOMETRY_KERNEL_FREP_TERM_HPP

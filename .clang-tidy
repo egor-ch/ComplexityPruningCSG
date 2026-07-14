@@ -83,8 +83,8 @@ CheckOptions:
     readability-identifier-naming.ProtectedMemberSuffix:                _
 ## Macros
     readability-identifier-naming.MacroDefinitionCase:                  UPPER_CASE
-    readability-identifier-naming.MacroDefinitionPrefix:                WLT_
-    readability-identifier-naming.MacroDefinitionIgnoredRegexp:         'PAWEMM_.*_HPP'
+    readability-identifier-naming.MacroDefinitionPrefix:                CSGP_
+    readability-identifier-naming.MacroDefinitionIgnoredRegexp:         'CSGP_.*_HPP'
 ## Constants
     readability-identifier-naming.ConstantCase:                         lower_case
     readability-identifier-naming.ClassConstantCase:                    lower_case

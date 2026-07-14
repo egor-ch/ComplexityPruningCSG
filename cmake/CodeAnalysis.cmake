@@ -20,7 +20,7 @@ endif()
 #
 # The built-in static checks are too noisy and slow, therefore they are disabled by default.
 #
-if(NOT WLT_FORCE_EMBEDDED_CHECKS)
+if(NOT CSGP_FORCE_EMBEDDED_CHECKS)
     return()
 endif()
 

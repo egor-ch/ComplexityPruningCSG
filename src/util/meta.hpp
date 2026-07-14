@@ -1,5 +1,5 @@
-#ifndef PAWEMM_SRC_UTIL_META_HPP
-#define PAWEMM_SRC_UTIL_META_HPP
+#ifndef CSGP_SRC_UTIL_META_HPP
+#define CSGP_SRC_UTIL_META_HPP
 
 #include <cstddef>     // for size_t
 #include <type_traits> // for bool_constant, integral_constant, is_same, type_identity
@@ -55,4 +55,4 @@ inline constexpr std::size_t find = detail::Find<L, T, Proj>{}();
 
 } // namespace util::meta
 
-#endif // PAWEMM_SRC_UTIL_META_HPP
+#endif // CSGP_SRC_UTIL_META_HPP

@@ -1,5 +1,5 @@
-#ifndef SAFREP_SRC_GEOMETRY_KERNEL_FREP_OPERATIONS_HPP
-#define SAFREP_SRC_GEOMETRY_KERNEL_FREP_OPERATIONS_HPP
+#ifndef CSGP_SRC_GEOMETRY_KERNEL_FREP_OPERATIONS_HPP
+#define CSGP_SRC_GEOMETRY_KERNEL_FREP_OPERATIONS_HPP
 #include <cmath>
 #include <string>
 #include <vector>
@@ -154,4 +154,4 @@ inline int prev_bit(const std::vector<uint32_t>& bitmask, size_t start) {
 }
 
 } // namespace geometry_kernel
-#endif // SAFREP_SRC_GEOMETRY_KERNEL_FREP_OPERATIONS_HPP
+#endif // CSGP_SRC_GEOMETRY_KERNEL_FREP_OPERATIONS_HPP

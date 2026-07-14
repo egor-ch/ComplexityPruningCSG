@@ -22,29 +22,31 @@ src/
     spatial/         per-voxel pruning + complexity-driven octree construction
   renderer/          camera, rays, shading for first-hit ray-casting
   util/              bitsets, metaprogramming, serialization helpers
-  wlt/               N^3-tree / forest container utilities
-test/                unit tests and benchmark scenes (test/unit/.../scenes.hpp)
+  container/         octree (orthtree) data structure used by the spatial hierarchy
+benchmarks/          paper experiments (query/render/complexity/2D-gears) + scenes
+test/unit/           unit tests (arithmetic and F-rep)
 data/                aggregate benchmark measurements, plotting scripts, figures
 cmake/, tools/       build helpers and developer tooling
+LipschitzPruning/    third-party benchmark scene inputs (see its NOTICE.md)
 ```
 
-The six benchmark scenes from the paper (Gears, Molecule, Trees, ManySpheres,
-ManyGears, Monument) are defined in code under
-`test/unit/geometry_kernel/spatial/scenes.hpp` and `test/unit/research/`.
+The benchmark scenes from the paper (Gears, Molecule, Trees, ManySpheres,
+ManyGears, Monument) are defined in code under `benchmarks/scenes.hpp`; the
+Trees/Molecule/Monument scene data is loaded from `LipschitzPruning/scenes/`.
 
 ## Requirements
 
 - A C++20 compiler (gcc >= 12 or clang >= 16)
 - CMake >= 3.18
 - Boost >= 1.81
-- An MPI implementation
+- Eigen 3, fmt, range-v3, yaml-cpp; GoogleTest for the tests
 
 Optional: [Conan](https://conan.io/) or [vcpkg](https://vcpkg.io/) for dependency
 management.
 
 ## Building
 
-With Conan (builds dependencies as needed and runs tests by default):
+With Conan (builds dependencies as needed and runs the unit tests):
 
 ```
 conan build . --build=missing
@@ -53,7 +55,18 @@ conan build . --build=missing
 Without Conan (dependencies must be installed manually):
 
 ```
-mkdir build && cd build && cmake .. && make -j
+mkdir build && cd build && cmake .. && cmake --build . -j
+```
+
+## Running the benchmarks
+
+The benchmarks are separate executables (one per experiment) built under the
+`benchmarks` target. Each is a GoogleTest program that runs the pipeline and
+writes CSV measurements:
+
+```
+cmake --build build --target benchmarks
+./build/benchmarks/query_benchmark
 ```
 
 ## Reproducing the results
@@ -61,7 +74,7 @@ mkdir build && cd build && cmake .. && make -j
 The `data/` directory contains the aggregate measurements behind the tables and
 figures, together with the Python plotting scripts and notebooks used to produce
 them (see `data/data_processing/`). Raw per-voxel and per-pixel dumps are not
-included because of their size; they can be regenerated from the benchmark tests.
+included because of their size; they can be regenerated from the benchmarks.
 
 ## License
 

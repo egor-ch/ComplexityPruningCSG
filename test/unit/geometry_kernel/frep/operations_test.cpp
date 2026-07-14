@@ -5,7 +5,6 @@
 #include <cmath>
 
 #include "arithmetic/ia/if.hpp"
-#include "arithmetic/mixed_ia_revaa/mixedf.hpp"
 #include "arithmetic/revaa/revaf.hpp"
 
 namespace geometry_kernel {
@@ -15,7 +14,7 @@ template<class T>
 class OperationsTypeTest : public testing::Test {};
 
 // TODO : Write implementation of comparison operators for AAF and add here AAF type.
-using Types = ::testing::Types<double, arithmetic::IF, arithmetic::RevAF, arithmetic::MixedF>;
+using Types = ::testing::Types<double, arithmetic::IF, arithmetic::RevAF>;
 
 TYPED_TEST_SUITE(OperationsTypeTest, Types);
 

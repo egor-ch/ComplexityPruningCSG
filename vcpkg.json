@@ -1,18 +1,12 @@
 {
-    "name": "pawemm",
+    "name": "csgp",
     "dependencies": [
-        "benchmark",
         "boost-container",
         "boost-preprocessor",
         "eigen3",
         "fmt",
         "gtest",
         "range-v3",
-        "yaml-cpp",
-        {
-            "name": "hpx",
-            "default-features": false,
-            "features": ["mpi"]
-        }
+        "yaml-cpp"
     ]
 }

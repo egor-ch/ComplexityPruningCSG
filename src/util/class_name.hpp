@@ -1,5 +1,5 @@
-#ifndef PAWEMM_SRC_UTIL_CLASS_NAME_HPP
-#define PAWEMM_SRC_UTIL_CLASS_NAME_HPP
+#ifndef CSGP_SRC_UTIL_CLASS_NAME_HPP
+#define CSGP_SRC_UTIL_CLASS_NAME_HPP
 
 #include <concepts>              // for convertible_to
 #include <experimental/iterator> // for make_ostream_joiner
@@ -103,4 +103,4 @@ std::string class_name(std::string_view template_name, const Args&... args) {
 
 } // namespace util
 
-#endif // PAWEMM_SRC_UTIL_CLASS_NAME_HPP
+#endif // CSGP_SRC_UTIL_CLASS_NAME_HPP

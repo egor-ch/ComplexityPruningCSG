@@ -1,5 +1,5 @@
-#ifndef SAFREP_SRC_ARITHMETIC_INTERVAL_PARAMS_HPP
-#define SAFREP_SRC_ARITHMETIC_INTERVAL_PARAMS_HPP
+#ifndef CSGP_SRC_ARITHMETIC_INTERVAL_PARAMS_HPP
+#define CSGP_SRC_ARITHMETIC_INTERVAL_PARAMS_HPP
 
 #include <Eigen/Dense>
 
@@ -60,4 +60,4 @@ Eigen::Matrix<RetT, A_rows, B_cols> interval_matrix_multiply(
 
 } // namespace arithmetic
 
-#endif // SAFREP_SRC_ARITHMETIC_INTERVAL_PARAMS_HPP
+#endif // CSGP_SRC_ARITHMETIC_INTERVAL_PARAMS_HPP

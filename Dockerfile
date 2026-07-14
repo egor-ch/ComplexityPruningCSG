@@ -42,13 +42,10 @@ RUN mkdir build && cd build && \
 # Stage 2: runtime
 FROM ubuntu:22.04
 
-# you may need MPI runtime if you run with HPX+MPI
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
       libboost-container1.81 \
-      libyaml-cpp0.7 \
-      libhpx1 \
-      libopenmpi3 && \
+      libyaml-cpp0.7 && \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

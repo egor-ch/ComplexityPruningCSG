@@ -1,5 +1,5 @@
-#ifndef SAFREP_SRC_RENDERER_RAY_HPP
-#define SAFREP_SRC_RENDERER_RAY_HPP
+#ifndef CSGP_SRC_RENDERER_RAY_HPP
+#define CSGP_SRC_RENDERER_RAY_HPP
 
 #include <Eigen/Dense>
 
@@ -17,4 +17,4 @@ struct Ray {
 };
 } // namespace renderer
 
-#endif // SAFREP_SRC_RENDERER_RAY_HPP
+#endif // CSGP_SRC_RENDERER_RAY_HPP

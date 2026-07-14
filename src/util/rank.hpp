@@ -1,11 +1,7 @@
-#ifndef PAWEMM_SRC_UTIL_RANK_HPP
-#define PAWEMM_SRC_UTIL_RANK_HPP
+#ifndef CSGP_SRC_UTIL_RANK_HPP
+#define CSGP_SRC_UTIL_RANK_HPP
 
 #include <cstddef> // for std::size_t
-
-namespace hpx::serialization {
-class access;
-}
 
 namespace util {
 
@@ -34,16 +30,9 @@ public:
 private:
     friend bool operator==(RankedObject, RankedObject) = default;
 
-    template<class Archive>
-    void serialize(Archive& archive, unsigned /*unused*/) {
-        archive & rank_;
-    }
-
-    friend class hpx::serialization::access;
-
     Rank rank_ = Rank(-1);
 };
 
 } // namespace util
 
-#endif // PAWEMM_SRC_UTIL_RANK_HPP
+#endif // CSGP_SRC_UTIL_RANK_HPP

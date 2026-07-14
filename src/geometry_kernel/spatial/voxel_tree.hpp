@@ -1,5 +1,5 @@
-#ifndef SAFREP_SRC_GEOMETRY_KERNEL_SPATIAL_VOXEL_TREE_HPP
-#define SAFREP_SRC_GEOMETRY_KERNEL_SPATIAL_VOXEL_TREE_HPP
+#ifndef CSGP_SRC_GEOMETRY_KERNEL_SPATIAL_VOXEL_TREE_HPP
+#define CSGP_SRC_GEOMETRY_KERNEL_SPATIAL_VOXEL_TREE_HPP
 
 #include <algorithm>
 #include <array>
@@ -13,8 +13,8 @@
 #include <stack>
 #include <vector>
 
-#include "wlt/container/orth/node_stores.hpp" // for StdDeque
-#include "wlt/container/orth/tree.hpp"        // for OrthTree
+#include "container/orth/node_stores.hpp" // for StdDeque
+#include "container/orth/tree.hpp"        // for OrthTree
 
 #include "geometry_kernel/frep/expression.hpp"
 #include "renderer/ray.hpp"
@@ -1166,4 +1166,4 @@ private:
 
 } // namespace geometry_kernel
 
-#endif // SAFREP_SRC_GEOMETRY_KERNEL_SPATIAL_VOXEL_TREE_HPP
+#endif // CSGP_SRC_GEOMETRY_KERNEL_SPATIAL_VOXEL_TREE_HPP

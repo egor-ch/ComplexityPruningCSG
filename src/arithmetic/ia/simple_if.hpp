@@ -1,5 +1,5 @@
-#ifndef SAFREP_SRC_ARITHMETIC_IA_SIMPLE_IF_HPP
-#define SAFREP_SRC_ARITHMETIC_IA_SIMPLE_IF_HPP
+#ifndef CSGP_SRC_ARITHMETIC_IA_SIMPLE_IF_HPP
+#define CSGP_SRC_ARITHMETIC_IA_SIMPLE_IF_HPP
 
 #include <algorithm>
 #include <array>
@@ -316,4 +316,4 @@ inline SimpleIF pow(SimpleIF base, int exponent) {
 
 } // namespace arithmetic
 
-#endif // SAFREP_SRC_ARITHMETIC_IA_SIMPLE_IF_HPP
+#endif // CSGP_SRC_ARITHMETIC_IA_SIMPLE_IF_HPP

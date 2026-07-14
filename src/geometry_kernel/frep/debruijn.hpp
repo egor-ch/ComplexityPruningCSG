@@ -1,5 +1,5 @@
-#ifndef SAFREP_SRC_GEOMETRY_KERNEL_FREP_DEBRUIJN_HPP
-#define SAFREP_SRC_GEOMETRY_KERNEL_FREP_DEBRUIJN_HPP
+#ifndef CSGP_SRC_GEOMETRY_KERNEL_FREP_DEBRUIJN_HPP
+#define CSGP_SRC_GEOMETRY_KERNEL_FREP_DEBRUIJN_HPP
 
 #include <array>
 
@@ -20,4 +20,4 @@ constexpr uint32_t get(size_t index) { return detail::table[index]; }
 } // namespace debruijn
 } // namespace geometry_kernel
 
-#endif // SAFREP_SRC_GEOMETRY_KERNEL_FREP_DEBRUIJN_HPP
+#endif // CSGP_SRC_GEOMETRY_KERNEL_FREP_DEBRUIJN_HPP

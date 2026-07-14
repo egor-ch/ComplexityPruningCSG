@@ -1,5 +1,5 @@
-#ifndef PAWEMM_SRC_UTIL_ATOMIC_BITSET_HPP
-#define PAWEMM_SRC_UTIL_ATOMIC_BITSET_HPP
+#ifndef CSGP_SRC_UTIL_ATOMIC_BITSET_HPP
+#define CSGP_SRC_UTIL_ATOMIC_BITSET_HPP
 
 #include <atomic>   // for atomic
 #include <bitset>   // for bitset
@@ -14,7 +14,7 @@
 
 // clang-format off
 // NOLINTBEGIN(bugprone-macro-parentheses)
-#define WLT_DETAIL_DEFINE_ATOMIC_BITSET_BITWISE_OP(OP, NAME, NAME_CAPS)     \
+#define CSGP_DETAIL_DEFINE_ATOMIC_BITSET_BITWISE_OP(OP, NAME, NAME_CAPS)     \
     /** \brief Atomically performs bitwise NAME_CAPS. */                    \
     /** \param arg Argument for the bitwise NAME_CAPS operation. */         \
     /** \returns Reference to the resulting atomic bitset. */               \
@@ -53,7 +53,7 @@
     }
 // clang-format on
 
-#define WLT_DETAIL_DEFINE_ATOMIC_BITSET_EQUALITY_OP(OP)                                         \
+#define CSGP_DETAIL_DEFINE_ATOMIC_BITSET_EQUALITY_OP(OP)                                         \
     /** \brief Compares two atomic bitsets. */                                                  \
     /** \returns True if they are identical. */                                                 \
     friend bool operator OP(const AtomicBitset& lhs, const AtomicBitset& rhs) noexcept {        \
@@ -159,12 +159,12 @@ public:
      */
     AtomicBitset operator~() const noexcept { return AtomicBitset(~bits_.load(memory_order)); }
 
-    WLT_DETAIL_DEFINE_ATOMIC_BITSET_BITWISE_OP(|, or, OR)
-    WLT_DETAIL_DEFINE_ATOMIC_BITSET_BITWISE_OP(&, and, AND)
-    WLT_DETAIL_DEFINE_ATOMIC_BITSET_BITWISE_OP(^, xor, XOR)
+    CSGP_DETAIL_DEFINE_ATOMIC_BITSET_BITWISE_OP(|, or, OR)
+    CSGP_DETAIL_DEFINE_ATOMIC_BITSET_BITWISE_OP(&, and, AND)
+    CSGP_DETAIL_DEFINE_ATOMIC_BITSET_BITWISE_OP(^, xor, XOR)
 
-    WLT_DETAIL_DEFINE_ATOMIC_BITSET_EQUALITY_OP(==)
-    WLT_DETAIL_DEFINE_ATOMIC_BITSET_EQUALITY_OP(!=)
+    CSGP_DETAIL_DEFINE_ATOMIC_BITSET_EQUALITY_OP(==)
+    CSGP_DETAIL_DEFINE_ATOMIC_BITSET_EQUALITY_OP(!=)
 
 private:
     explicit AtomicBitset(T bits) : bits_(bits) {}
@@ -184,7 +184,7 @@ struct convert<util::AtomicBitset<T, memory_order>> {
 };
 } // namespace YAML
 
-#undef WLT_DETAIL_DEFINE_ATOMIC_BITSET_BITWISE_OP
-#undef WLT_DETAIL_DEFINE_ATOMIC_BITSET_EQUALITY_OP
+#undef CSGP_DETAIL_DEFINE_ATOMIC_BITSET_BITWISE_OP
+#undef CSGP_DETAIL_DEFINE_ATOMIC_BITSET_EQUALITY_OP
 
-#endif // PAWEMM_SRC_UTIL_ATOMIC_BITSET_HPP
+#endif // CSGP_SRC_UTIL_ATOMIC_BITSET_HPP
