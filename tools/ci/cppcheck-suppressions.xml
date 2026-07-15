@@ -1,7 +1,0 @@
-<?xml version="1.0"?>
-<suppressions>
-  <!-- Duplicate clang-tidy check: google-explicit-constructor. -->
-  <suppress>
-    <id>noExplicitConstructor</id>
-  </suppress>
-</suppressions>

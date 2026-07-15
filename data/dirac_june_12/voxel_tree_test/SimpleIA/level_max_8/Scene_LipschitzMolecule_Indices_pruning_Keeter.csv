@@ -1,2 +1,0 @@
-threshold,true_level_max,true_level_w_avg,rpn_length_max,rpn_length_w_avg,true_octree_size_mb,nodes_num,leaves_num,voxel_tree_constr (us),pruning (us),pruning_per_node (ns),avg_ns_trav_per_point,avg_ns_expr_per_point,avg_ns_per_point
-0,8,3.78308,13,0.0228795,1.464291,613753,537034,971955,859706,1400.74,47.7381,13.5038,61.242

@@ -27,7 +27,7 @@ inline std::ofstream open_ofstream(const std::string& file_path) {
     if (path.has_parent_path()) {
         std::filesystem::create_directories(path.parent_path());
     }
-    return {path};
+    return std::ofstream(path);
 }
 
 struct ConsolePalette {

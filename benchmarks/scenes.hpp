@@ -624,8 +624,8 @@ struct SceneLipschitzTest {
 };
 
 template<class RetT>
-struct SceneLipschitzTrees {
-    static constexpr std::string_view name{"Scene_LipschitzTrees"};
+struct SceneTrees {
+    static constexpr std::string_view name{"Scene_Trees"};
     static constexpr int dim = 3;
     static constexpr int f_dim = 3;
     static constexpr int threshold = 0;
@@ -651,8 +651,8 @@ struct SceneLipschitzTrees {
 };
 
 template<class RetT>
-struct SceneLipschitzMolecule {
-    static constexpr std::string_view name{"Scene_LipschitzMolecule"};
+struct SceneMolecule {
+    static constexpr std::string_view name{"Scene_Molecule"};
     static constexpr int dim = 3;
     static constexpr int f_dim = 3;
     static constexpr int threshold = 0;
@@ -677,8 +677,8 @@ struct SceneLipschitzMolecule {
 };
 
 template<class RetT>
-struct SceneLipschitzMonument {
-    static constexpr std::string_view name{"Scene_LipschitzMonument"};
+struct SceneMonument {
+    static constexpr std::string_view name{"Scene_Monument"};
     static constexpr int dim = 3;
     static constexpr int f_dim = 3;
     static constexpr int threshold = 0;

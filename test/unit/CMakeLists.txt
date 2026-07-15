@@ -37,7 +37,7 @@ if(CSGP_COVERAGE)
         coverage
         DEPENDS test
         TARGETS unit_tests
-        EXCLUDES "${CMAKE_SOURCE_DIR}/test" "$ENV{CONAN_HOME}" "vcpkg_installed"
+        EXCLUDES "${CMAKE_SOURCE_DIR}/test" "$ENV{CONAN_HOME}"
     )
 endif()
 

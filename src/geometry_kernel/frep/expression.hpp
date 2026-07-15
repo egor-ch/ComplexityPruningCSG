@@ -27,7 +27,7 @@ enum State {
     Boundary
 };
 
-enum class PruningMethod { Ours, Keeter, Lipschitz };
+enum class PruningCriterion { Boolean, Keeter, Lipschitz };
 
 // RPN sequence storage and processing
 template<typename RetT, int d = 3>
@@ -230,8 +230,8 @@ public:
      * \param voxel 3D voxel in interval-based arithmetic
      * \param bitmask Bitmask of RPN sequence
      */
-    template<PruningMethod pruning_method>
-    requires((pruning_method == PruningMethod::Ours || pruning_method == PruningMethod::Keeter) && !std::is_same_v<RetT, double>)
+    template<PruningCriterion pruning_criterion>
+    requires((pruning_criterion == PruningCriterion::Boolean || pruning_criterion == PruningCriterion::Keeter) && !std::is_same_v<RetT, double>)
     std::vector<uint32_t> prune(
         const XYZ<RetT, dim>& voxel, const std::vector<uint32_t>& bitmask) const {
         if (std::is_arithmetic_v<RetT>) {
@@ -286,7 +286,7 @@ public:
                         size_t bit_to_prune, bit_to_leave;
                         bool prune = false;
                         constexpr bool is_union = std::is_same_v<TT, Union<RetT>>;
-                        if constexpr (pruning_method == PruningMethod::Ours) {
+                        if constexpr (pruning_criterion == PruningCriterion::Boolean) {
                             if (left.lower() > 0 || right.upper() < 0) {
                                 bit_to_prune = is_union ? right_bit_i : left_bit_i;
                                 bit_to_leave =
@@ -298,7 +298,7 @@ public:
                                     (left_bit_i == bit_to_prune) ? right_bit_i : left_bit_i;
                                 prune = true;
                             }
-                        } else if constexpr (pruning_method == PruningMethod::Keeter) {
+                        } else if constexpr (pruning_criterion == PruningCriterion::Keeter) {
                             if (left.lower() > right.upper()) {
                                 bit_to_prune = is_union ? right_bit_i : left_bit_i;
                                 bit_to_leave =
@@ -422,8 +422,8 @@ public:
      * \param voxel 3D voxel in interval-based arithmetic
      * \param bitmask Indices of active elements of RPN sequence
      */
-    template<PruningMethod pruning_method>
-    requires((pruning_method == PruningMethod::Ours || pruning_method == PruningMethod::Keeter) && !std::is_same_v<RetT, double>)
+    template<PruningCriterion pruning_criterion>
+    requires((pruning_criterion == PruningCriterion::Boolean || pruning_criterion == PruningCriterion::Keeter) && !std::is_same_v<RetT, double>)
     std::vector<uint32_t> prune_indices(
         const XYZ<RetT, dim>& voxel, const std::vector<uint32_t>& indices) const {
         if (std::is_arithmetic_v<RetT>) {
@@ -491,7 +491,7 @@ public:
                             size_t bit_to_prune, bit_to_leave;
                             bool prune = false;
                             constexpr bool is_union = std::is_same_v<TT, Union<RetT>>;
-                            if constexpr (pruning_method == PruningMethod::Ours) {
+                            if constexpr (pruning_criterion == PruningCriterion::Boolean) {
                                 if (left_state == State::Inside || right_state == State::Outside) {
                                     bit_to_prune = is_union ? right_bit_i : left_bit_i;
                                     bit_to_leave =
@@ -503,7 +503,7 @@ public:
                                         (left_bit_i == bit_to_prune) ? right_bit_i : left_bit_i;
                                     prune = true;
                                 }
-                            } else if constexpr (pruning_method == PruningMethod::Keeter) {
+                            } else if constexpr (pruning_criterion == PruningCriterion::Keeter) {
                                 if (left.lower() > right.upper()) {
                                     bit_to_prune = is_union ? right_bit_i : left_bit_i;
                                     bit_to_leave =

@@ -14,7 +14,7 @@ class CsgpConan(ConanFile):
     settings = 'os', 'compiler', 'build_type', 'arch'
     generators = 'CMakeDeps'
 
-    requires = 'eigen/[>=3.4]', 'fmt/[>=11.0]', 'range-v3/[>=0.12]', 'yaml-cpp/[>=0.8]'
+    requires = 'eigen/[>=3.4 <4]', 'fmt/[>=11.0 <12]', 'range-v3/[>=0.12 <1]', 'yaml-cpp/[>=0.8 <1]'
     test_requires = 'gtest/[>=1.15 <2]'
     tool_requires = 'cmake/[>=3.18]'
 

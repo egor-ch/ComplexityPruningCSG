@@ -13,6 +13,9 @@ __pycache__/
 # Local agent conventions (not for publication)
 CLAUDE.md
 
+# Paper manuscript (local reference only, not for publication)
+manuscript-tog-reviewed-final-clean.pdf
+
 # Editor / OS
 .DS_Store
 *.swp
@@ -24,3 +27,5 @@ CLAUDE.md
 
 # Large raw outputs (regenerated from benchmarks)
 *.ppm
+# ...except the committed per-scene reference renders written by query_benchmark
+!/data/renders/*.ppm

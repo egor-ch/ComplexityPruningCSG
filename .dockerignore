@@ -1,6 +1,14 @@
 build/
+build*/
+cmake-build*/
+CMakeUserPresets.json
 .git/
 *.o
 *.obj
 __pycache__/
 results/
+
+# Large / local-only files not needed to build (benchmarks regenerate renders).
+*.ppm
+manuscript-tog-reviewed-final-clean.pdf
+CLAUDE.md

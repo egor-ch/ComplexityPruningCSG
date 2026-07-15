@@ -133,12 +133,12 @@ public:
     }
 
     template<
-        class RetT, int xyz_dim = 3, int f_dim = 3, geometry_kernel::PruningMethod pruning_method, ShadingMethod shading_method,
+        class RetT, int xyz_dim = 3, int f_dim = 3, geometry_kernel::PruningCriterion pruning_criterion, ShadingMethod shading_method,
         geometry_kernel::RootFindingAlg root_alg,
         geometry_kernel::HitMethod hit_method>
     void render(
         [[maybe_unused]] std::ofstream& csv_out, std::ofstream& image_out, [[maybe_unused]] bool to_export, bool to_export_image,
-        geometry_kernel::VoxelTree<xyz_dim, f_dim, pruning_method>& voxel_grid_3d,
+        geometry_kernel::VoxelTree<xyz_dim, f_dim, pruning_criterion>& voxel_grid_3d,
         // const geometry_kernel::VoxelGrid3D& voxel_grid_3d,
         const geometry_kernel::FRepExpression<RetT>& expr,
         const geometry_kernel::FRepExpression<double>& expr_f, bool add_shadows,
@@ -159,7 +159,7 @@ public:
             image_out << "P3\n" << image_.width << " " << image_.height << "\n255\n";
             // image_out << "P3\n" << 3 << " " << 3 << "\n255\n";
         }
-        using VoxelTreeType = geometry_kernel::VoxelTree<xyz_dim, f_dim, pruning_method>;
+        using VoxelTreeType = geometry_kernel::VoxelTree<xyz_dim, f_dim, pruning_criterion>;
         using RayHitResult = typename VoxelTreeType::RayHitResult;
         using HitProfiling = typename VoxelTreeType::HitProfiling;
 
@@ -295,12 +295,12 @@ public:
     }
 
     template<
-        class RetT, int xyz_dim = 3, int f_dim = 3, geometry_kernel::PruningMethod pruning_method,
+        class RetT, int xyz_dim = 3, int f_dim = 3, geometry_kernel::PruningCriterion pruning_criterion,
         geometry_kernel::RootFindingAlg root_alg = geometry_kernel::RootFindingAlg::Bisection,
         geometry_kernel::HitMethod hit_method = geometry_kernel::HitMethod::RootFinding>
     void render_complexity(
         std::ofstream& csv_out,
-        geometry_kernel::VoxelTree<xyz_dim, f_dim, pruning_method>& voxel_grid_3d,
+        geometry_kernel::VoxelTree<xyz_dim, f_dim, pruning_criterion>& voxel_grid_3d,
         const geometry_kernel::FRepExpression<RetT>& expr,
         const geometry_kernel::FRepExpression<double>& expr_f,
         const geometry_kernel::RayMarchingParams& marching_params =
@@ -314,7 +314,7 @@ public:
         Eigen::Vector3d pixel00 = top_left_corner + 0.5 * pixel.width * Eigen::Vector3d::UnitX() -
                                   0.5 * pixel.height * Eigen::Vector3d::UnitY();
 
-        using VoxelTreeType = geometry_kernel::VoxelTree<xyz_dim, f_dim, pruning_method>;
+        using VoxelTreeType = geometry_kernel::VoxelTree<xyz_dim, f_dim, pruning_criterion>;
         using RayHitResult = typename VoxelTreeType::RayHitResult;
         using HitProfiling = typename VoxelTreeType::HitProfiling;
 
@@ -368,10 +368,10 @@ public:
         }
     }
 
-    template<class RetT, int xyz_dim = 3, int f_dim = 3, geometry_kernel::PruningMethod pruning_method>
+    template<class RetT, int xyz_dim = 3, int f_dim = 3, geometry_kernel::PruningCriterion pruning_criterion>
     void render_sphere_tracing(
         std::ofstream& csv_out, std::ofstream& image_out, bool to_export,
-        geometry_kernel::VoxelTree<xyz_dim, f_dim, pruning_method>& voxel_tree,
+        geometry_kernel::VoxelTree<xyz_dim, f_dim, pruning_criterion>& voxel_tree,
         const geometry_kernel::FRepExpression<RetT, f_dim>& expr_interval,
         const geometry_kernel::FRepExpression<double, f_dim>& expr_f, bool add_shadows = false,
         double max_distance = 100, int max_steps = 2048, double hit_epsilon = 1e-6,
@@ -397,7 +397,7 @@ public:
         const geometry_kernel::RayMarchingParams params{
             max_distance, max_steps, hit_epsilon, normal_epsilon, min_step};
 
-        using VoxelTreeType = geometry_kernel::VoxelTree<xyz_dim, f_dim, pruning_method>;
+        using VoxelTreeType = geometry_kernel::VoxelTree<xyz_dim, f_dim, pruning_criterion>;
         using HitProfiling = typename VoxelTreeType::HitProfiling;
         using RayHitResult = typename VoxelTreeType::RayHitResult;
 
@@ -463,14 +463,14 @@ public:
                   << ", avg trace time (us): " << avg_trace_us << std::endl;
     }
 
-    template<int xyz_dim, int f_dim, geometry_kernel::PruningMethod pruning_method>
+    template<int xyz_dim, int f_dim, geometry_kernel::PruningCriterion pruning_criterion>
     Color shade_surface(
         const geometry_kernel::Material& material, const Eigen::Vector3d& normal,
         const Eigen::Vector3d& light_dir,
         const Eigen::Vector3d& view_dir, bool in_shadow,
         const Eigen::Vector3d& position,
         const geometry_kernel::FRepExpression<double>& expr_f, 
-        geometry_kernel::VoxelTree<xyz_dim, f_dim, pruning_method>& voxel_grid_3d) const {
+        geometry_kernel::VoxelTree<xyz_dim, f_dim, pruning_criterion>& voxel_grid_3d) const {
         // SDF-based ambient occlusion (Inigo Quilez). March a few samples along
         // the outward normal: with no nearby geometry the distance to the
         // surface equals h, so (h - d) stays near zero; nearby occluders make d

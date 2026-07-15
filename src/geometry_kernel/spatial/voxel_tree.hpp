@@ -35,7 +35,7 @@ enum class RootFindingAlg {
 
 enum class HitMethod { RootFinding, SphereTracing, LipschitzTracing };
 
-// enum class PruningMethod { Ours, Keeter, Lipschitz };
+// enum class PruningCriterion { Boolean, Keeter, Lipschitz };
 
 struct RayMarchingParams {
     double max_distance = 100.0;
@@ -53,7 +53,7 @@ struct RayMarchingParams {
 
 // }
 
-template<int dim, int f_dim, PruningMethod pruning_method>
+template<int dim, int f_dim, PruningCriterion pruning_criterion>
     requires(f_dim >= dim)
 class VoxelTree {
 public:
@@ -146,7 +146,7 @@ public:
             domain.template tail<f_dim - dim>() =
                 Eigen::Matrix<RetT, f_dim - dim, 1>::Constant(RetT{0});
         }
-        if constexpr (pruning_method == PruningMethod::Lipschitz) {  
+        if constexpr (pruning_criterion == PruningCriterion::Lipschitz) {  
             const XYZ<double, dim> p = domain.unaryExpr([](const arithmetic::SimpleIF& axis_interval) {
                 return axis_interval.lower() + axis_interval.radius();
             });
@@ -165,10 +165,10 @@ public:
             }
         } else {
             if (compression_mode_ == CompressionMode::Bitmask) {
-                node->bit_mask = expr.template prune<pruning_method>(domain, node->bit_mask);
+                node->bit_mask = expr.template prune<pruning_criterion>(domain, node->bit_mask);
                 node->rpn_length = static_cast<int>(expr.count(node->bit_mask));
             } else {
-                node->indices = expr.template prune_indices<pruning_method>(domain, node->indices);
+                node->indices = expr.template prune_indices<pruning_criterion>(domain, node->indices);
                 node->rpn_length = static_cast<int>(node->indices.size());
                 // if (node->rpn_length == 0) {
                 //     std::cout << "HERE ERROR 1" << std::endl;

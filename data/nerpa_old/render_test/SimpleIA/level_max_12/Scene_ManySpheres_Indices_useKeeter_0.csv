@@ -1,2 +1,0 @@
-threshold,true_level_max,true_level_avg,true_level_w_avg,rpn_length_max,rpn_length_avg,rpn_length_w_avg,nodes_num,leaves_num,pruning_time (us),avg_us_render_per_pixel,avg_us_ray_trav,avg_us_bisect,avg_trav_voxels,avg_bisect_calls
-10,5,4.94443,4.67993,9,2.13119,2.90173,26961,23591,58651,11.8053,1.57072,9.48398,16.1034,7.52127

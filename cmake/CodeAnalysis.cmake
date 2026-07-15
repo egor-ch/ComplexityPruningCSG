@@ -36,7 +36,6 @@ if(CMAKE_CXX_CPPCHECK)
         --inline-suppr
         --inconclusive
         --suppress=syntaxError
-        --suppress-xml=${CMAKE_SOURCE_DIR}/tools/ci/cppcheck-suppressions.xml
     )
 else()
     message(WARNING "Utility `cppcheck` has not found.")
@@ -55,8 +54,6 @@ if(CMAKE_CXX_INCLUDE_WHAT_YOU_USE)
         --max_line_length=200
         -Xiwyu
         --cxx17ns
-        -Xiwyu
-        --mapping_file=${CMAKE_SOURCE_DIR}/tools/ci/iwyu_mapping.imp
         -Xiwyu
         --check_also=*.hpp
     )
