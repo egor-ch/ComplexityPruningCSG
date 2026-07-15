@@ -21,12 +21,12 @@ the paper's Fig. 7 and Table 2. `N` is the global complexity: the number of toke
 
 | Scene | Preview | Primitives | `N` | Description |
 | :-- | :-: | --: | --: | :-- |
-| **Gears** | <img src="doc/images/gears.png" width="120" alt="Gears render"> | 252 | 506 | CSG gear assembly, inspired by the gears example of Keeter [2020]. |
-| **Molecule** | <img src="doc/images/molecule.png" width="120" alt="Molecule render"> | 1,001 | 2,001 | Molecular surface from Galin et al. [2020]. |
-| **Trees** | <img src="doc/images/trees.png" width="120" alt="Trees render"> | 1,116 | 2,231 | Procedural trees, in the sharp-Boolean setup of Barbier et al. [2025]. |
+| **Gears** | <img src="doc/images/gears.png" width="120" alt="Gears render"> | 252 | 506 | CSG gear assembly, inspired by the gears example of Keeter [[2020]](https://doi.org/10.1145/3386569.3392429). |
+| **Molecule** | <img src="doc/images/molecule.png" width="120" alt="Molecule render"> | 1,001 | 2,001 | Molecular surface from Galin et al. [[2020]](https://doi.org/10.1111/cgf.13951). |
+| **Trees** | <img src="doc/images/trees.png" width="120" alt="Trees render"> | 1,116 | 2,231 | Procedural trees, in the sharp-Boolean setup of Barbier et al. [[2025]](https://doi.org/10.1111/cgf.70057). |
 | **ManySpheres** | <img src="doc/images/manyspheres.png" width="120" alt="ManySpheres render"> | 2,744 | 5,487 | Stress test of thousands of spheres; local complexity collapses to a single sphere. |
 | **ManyGears** | <img src="doc/images/manygears.png" width="120" alt="ManyGears render"> | 15,004 | 30,128 | Stress test that repeats the Gears motif many times. |
-| **Monument** | <img src="doc/images/monument.png" width="120" alt="Monument render"> | 18,800 | 38,039 | Architectural monument, in the sharp-Boolean setup of Barbier et al. [2025]. |
+| **Monument** | <img src="doc/images/monument.png" width="120" alt="Monument render"> | 18,800 | 38,039 | Architectural monument, in the sharp-Boolean setup of Barbier et al. [[2025]](https://doi.org/10.1111/cgf.70057). |
 
 Full per-scene measurements are in the [Results](#results) section below.
 
@@ -166,7 +166,7 @@ unpruned baseline. These are the paper's reported numbers on its hardware, so th
 timings are machine-specific; the structural columns (`L̃`, `M`, `# Leaves`) are
 deterministic and reproduce exactly.
 
-<details><summary><b>Gears</b> — N = 506</summary>
+<details><summary><b>Gears</b></summary>
 
 | L_t | L̃ | M (MB) | # Leaves | T_c (ms) | T̄ (ns) | T̄_r (µs) |
 | --: | --: | --: | --: | --: | --: | --: |
@@ -181,7 +181,7 @@ deterministic and reproduce exactly.
 
 </details>
 
-<details><summary><b>Molecule</b> — N = 2001</summary>
+<details><summary><b>Molecule</b></summary>
 
 | L_t | L̃ | M (MB) | # Leaves | T_c (ms) | T̄ (ns) | T̄_r (µs) |
 | --: | --: | --: | --: | --: | --: | --: |
@@ -196,7 +196,7 @@ deterministic and reproduce exactly.
 
 </details>
 
-<details><summary><b>Trees</b> — N = 2231</summary>
+<details><summary><b>Trees</b></summary>
 
 | L_t | L̃ | M (MB) | # Leaves | T_c (ms) | T̄ (ns) | T̄_r (µs) |
 | --: | --: | --: | --: | --: | --: | --: |
@@ -211,7 +211,7 @@ deterministic and reproduce exactly.
 
 </details>
 
-<details><summary><b>ManySpheres</b> — N = 5487</summary>
+<details><summary><b>ManySpheres</b></summary>
 
 | L_t | L̃ | M (MB) | # Leaves | T_c (ms) | T̄ (ns) | T̄_r (µs) |
 | --: | --: | --: | --: | --: | --: | --: |
@@ -226,7 +226,7 @@ deterministic and reproduce exactly.
 
 </details>
 
-<details><summary><b>ManyGears</b> — N = 30128</summary>
+<details><summary><b>ManyGears</b></summary>
 
 | L_t | L̃ | M (MB) | # Leaves | T_c (ms) | T̄ (ns) | T̄_r (µs) |
 | --: | --: | --: | --: | --: | --: | --: |
@@ -241,7 +241,7 @@ deterministic and reproduce exactly.
 
 </details>
 
-<details><summary><b>Monument</b> — N = 38039</summary>
+<details><summary><b>Monument</b></summary>
 
 | L_t | L̃ | M (MB) | # Leaves | T_c (ms) | T̄ (ns) | T̄_r (µs) |
 | --: | --: | --: | --: | --: | --: | --: |
