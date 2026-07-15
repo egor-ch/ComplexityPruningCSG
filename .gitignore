@@ -25,7 +25,7 @@ manuscript-tog-reviewed-final-clean.pdf
 *.gcov
 *.a1
 
-# Large raw outputs (regenerated from benchmarks)
+# Benchmark outputs (regenerated locally by results_benchmark; not committed).
+# The paper's Table 2 lives in README.md and scene renders in doc/images/.
 *.ppm
-# ...except the committed per-scene reference renders written by query_benchmark
-!/data/renders/*.ppm
+/data/table2/*.csv

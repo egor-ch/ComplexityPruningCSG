@@ -12,6 +12,24 @@ the three pruning criteria compared in the paper — Boolean (sign-preserving),
 Keeter, and Lipschitz (value-preserving) — behind a single criterion-agnostic
 pruning pass, plus first-hit ray-casting for visualization.
 
+## Scenes
+
+The benchmark comprises six CSG scenes of increasing complexity — the models from
+the paper's Fig. 7 and Table 2. `N` is the global complexity: the number of tokens
+(primitives and operators) in the CSG expression. The renders below use the
+`presentation` shading (see [Running the benchmarks](#running-the-benchmarks)).
+
+| Scene | Preview | Primitives | `N` | Description |
+| :-- | :-: | --: | --: | :-- |
+| **Gears** | <img src="doc/images/gears.png" width="120" alt="Gears render"> | 252 | 506 | CSG gear assembly, inspired by the gears example of Keeter [2020]. |
+| **Molecule** | <img src="doc/images/molecule.png" width="120" alt="Molecule render"> | 1,001 | 2,001 | Molecular surface from Galin et al. [2020]. |
+| **Trees** | <img src="doc/images/trees.png" width="120" alt="Trees render"> | 1,116 | 2,231 | Procedural trees, in the sharp-Boolean setup of Barbier et al. [2025]. |
+| **ManySpheres** | <img src="doc/images/manyspheres.png" width="120" alt="ManySpheres render"> | 2,744 | 5,487 | Stress test of thousands of spheres; local complexity collapses to a single sphere. |
+| **ManyGears** | <img src="doc/images/manygears.png" width="120" alt="ManyGears render"> | 15,004 | 30,128 | Stress test that repeats the Gears motif many times. |
+| **Monument** | <img src="doc/images/monument.png" width="120" alt="Monument render"> | 18,800 | 38,039 | Architectural monument, in the sharp-Boolean setup of Barbier et al. [2025]. |
+
+Full per-scene measurements are in the [Results](#results) section below.
+
 ## Repository layout
 
 ```
@@ -88,14 +106,16 @@ docker run --rm csgp             # runs all scenes
 docker run --rm csgp Gears       # run a subset (scenes matching "Gears")
 ```
 
-The full six-scene sweep is memory-hungry (the ManySpheres scene needs well over
-8 GB), so give the container enough RAM — e.g. `docker run --memory=16g csgp` —
-or run a subset by naming scenes.
+Memory-heavy runs need more RAM than Docker's default; raise it with `--memory`,
+e.g. `docker run --memory=16g csgp` (see [Running the
+benchmarks](#running-the-benchmarks) for which scenes are heavy).
 
 ## Running the benchmarks
 
-`results_benchmark` runs the pipeline and prints its results table to the
-console. It is built under the `benchmarks` target.
+`results_benchmark` reproduces the paper's Table 2: for each scene it sweeps the
+complexity threshold `L_t` at a fixed maximum depth, printing a results table and
+writing it to `data/` (see [Results](#results)). It is built under the
+`benchmarks` target.
 
 With Conan, configure once, then build and run the target. Conan places the
 build tree under `build/<build_type>` (e.g. `build/Release`):
@@ -114,10 +134,8 @@ cmake --build build --target benchmarks -j
 ./build/benchmarks/results_benchmark
 ```
 
-`results_benchmark` reproduces the paper's Table 2: for each scene it sweeps the
-complexity threshold `L_t` at a fixed maximum depth. Run it with no arguments to
-run all six scenes, or name one or more scenes (matched case-insensitively as a
-substring) to run a subset:
+Run it with no arguments to run all six scenes, or name one or more scenes
+(matched case-insensitively as a substring) to run a subset:
 
 ```
 ./build/Release/benchmarks/results_benchmark                 # all scenes
@@ -127,8 +145,7 @@ substring) to run a subset:
 ./build/Release/benchmarks/results_benchmark --help          # usage
 ```
 
-Results are printed and written to `data/` (see [Reproducing the
-results](#reproducing-the-results)); each run also saves one render per scene.
+Each run also saves one render per scene.
 `Scene_ManySpheres` is the most memory-hungry (well over 8 GB), so run scenes
 individually if you are memory-constrained. The render shading is set via
 `CSGP_RENDER_SHADING` — `evaluation` (default; surface normals) or `presentation`
@@ -139,20 +156,125 @@ time:
 CSGP_RENDER_SHADING=presentation ./build/Release/benchmarks/results_benchmark
 ```
 
-## Reproducing the results
+## Results
 
-Running `results_benchmark` regenerates the committed data:
+The paper's Table 2 — the effect of the complexity threshold `L_t` on hierarchy
+size and runtime at a fixed maximum depth `K_max = 10`. For each scene, `L̃` is the
+maximum residual complexity, `M` the index storage, and `T_c`, `T̄`, `T̄_r` the
+construction, average query, and average per-pixel render times; `L_t = ∞` is the
+unpruned baseline. These are the paper's reported numbers on its hardware, so the
+timings are machine-specific; the structural columns (`L̃`, `M`, `# Leaves`) are
+deterministic and reproduce exactly.
 
-- `data/table2/Scene_*.csv` — the per-scene Table 2 measurements (threshold
-  sweep at fixed maximum depth: residual complexity, index storage, leaf count,
-  construction time, average query time, average render time per pixel).
-- `data/renders/Scene_*_<shading>.ppm` — one reference render per scene, in the
-  selected shading (the committed set is `evaluation`).
+<details><summary><b>Gears</b> — N = 506</summary>
 
-See `data/README.md` for the exact CSV schema. Timings are machine-dependent, so
-re-running reproduces the trends rather than the absolute numbers; the octree
-structure columns are deterministic. Larger raw per-voxel/per-pixel dumps are not
-committed.
+| L_t | L̃ | M (MB) | # Leaves | T_c (ms) | T̄ (ns) | T̄_r (µs) |
+| --: | --: | --: | --: | --: | --: | --: |
+| 64 | 64 | 0.01 | 148 | 1.93 | 253.14 | 16.90 |
+| 32 | 32 | 0.01 | 442 | 2.86 | 120.10 | 8.81 |
+| 16 | 16 | 0.03 | 1,471 | 5.05 | 61.41 | 3.53 |
+| 8 | 8 | 0.05 | 6,000 | 10.16 | 45.29 | 2.30 |
+| 4 | 5 | 0.32 | 85,338 | 67.49 | 42.49 | 1.80 |
+| 2 | 5 | 1.79 | 598,137 | 348.62 | 44.29 | 1.77 |
+| 0 | 5 | 7.70 | 3,874,172 | 1848.58 | 46.49 | 2.03 |
+| ∞ | – | – | – | – | 11599.10 | 220.74 |
+
+</details>
+
+<details><summary><b>Molecule</b> — N = 2001</summary>
+
+| L_t | L̃ | M (MB) | # Leaves | T_c (ms) | T̄ (ns) | T̄_r (µs) |
+| --: | --: | --: | --: | --: | --: | --: |
+| 64 | 63 | 0.05 | 841 | 18.43 | 430.88 | 32.33 |
+| 32 | 31 | 0.06 | 1,849 | 22.27 | 218.77 | 19.70 |
+| 16 | 15 | 0.06 | 3,991 | 26.07 | 119.88 | 10.68 |
+| 8 | 7 | 0.08 | 9,528 | 32.14 | 86.79 | 7.23 |
+| 4 | 5 | 0.16 | 32,145 | 51.19 | 74.13 | 5.26 |
+| 2 | 5 | 1.74 | 539,120 | 334.58 | 70.16 | 4.64 |
+| 0 | 5 | 15.68 | 9,122,485 | 4209.32 | 72.55 | 6.35 |
+| ∞ | – | – | – | – | 39370.60 | 2420.74 |
+
+</details>
+
+<details><summary><b>Trees</b> — N = 2231</summary>
+
+| L_t | L̃ | M (MB) | # Leaves | T_c (ms) | T̄ (ns) | T̄_r (µs) |
+| --: | --: | --: | --: | --: | --: | --: |
+| 64 | 61 | 0.04 | 631 | 8.26 | 322.54 | 12.00 |
+| 32 | 31 | 0.05 | 1,793 | 13.32 | 197.18 | 6.43 |
+| 16 | 15 | 0.07 | 5,559 | 20.47 | 124.53 | 4.01 |
+| 8 | 11 | 0.15 | 22,723 | 40.93 | 95.39 | 2.73 |
+| 4 | 11 | 0.63 | 155,492 | 130.49 | 63.83 | 2.39 |
+| 2 | 11 | 2.85 | 943,916 | 551.81 | 65.21 | 1.78 |
+| 0 | 11 | 16.04 | 9,017,338 | 3741.05 | 72.98 | 2.41 |
+| ∞ | – | – | – | – | 48837.20 | 944.47 |
+
+</details>
+
+<details><summary><b>ManySpheres</b> — N = 5487</summary>
+
+| L_t | L̃ | M (MB) | # Leaves | T_c (ms) | T̄ (ns) | T̄_r (µs) |
+| --: | --: | --: | --: | --: | --: | --: |
+| 64 | 61 | 0.16 | 2,696 | 44.32 | 618.95 | 44.85 |
+| 32 | 31 | 0.15 | 3,669 | 47.55 | 403.89 | 29.53 |
+| 16 | 15 | 0.15 | 3,942 | 46.99 | 359.76 | 19.09 |
+| 8 | 7 | 0.18 | 19,468 | 69.88 | 199.68 | 11.32 |
+| 4 | 3 | 0.20 | 34,070 | 79.64 | 173.48 | 7.97 |
+| 2 | 1 | 0.30 | 126,491 | 136.48 | 179.63 | 6.37 |
+| 0 | 1 | 107.04 | 65,688,288 | 30175.66 | 331.79 | 8.02 |
+| ∞ | – | – | – | – | 109000.00 | 9709.60 |
+
+</details>
+
+<details><summary><b>ManyGears</b> — N = 30128</summary>
+
+| L_t | L̃ | M (MB) | # Leaves | T_c (ms) | T̄ (ns) | T̄_r (µs) |
+| --: | --: | --: | --: | --: | --: | --: |
+| 64 | 63 | 0.36 | 9,136 | 209.00 | 57.91 | 27.27 |
+| 32 | 31 | 0.61 | 25,068 | 258.71 | 49.13 | 17.04 |
+| 16 | 15 | 0.93 | 69,672 | 339.98 | 46.63 | 7.95 |
+| 8 | 11 | 1.54 | 196,736 | 480.72 | 44.65 | 6.61 |
+| 4 | 11 | 2.04 | 289,864 | 556.13 | 44.34 | 6.38 |
+| 2 | 11 | 2.18 | 323,828 | 577.73 | 44.85 | 6.36 |
+| 0 | 11 | 2.39 | 453,160 | 626.95 | 44.50 | 6.40 |
+| ∞ | – | – | – | – | 871698.00 | 35693.20 |
+
+</details>
+
+<details><summary><b>Monument</b> — N = 38039</summary>
+
+| L_t | L̃ | M (MB) | # Leaves | T_c (ms) | T̄ (ns) | T̄_r (µs) |
+| --: | --: | --: | --: | --: | --: | --: |
+| 64 | 75 | 1.19 | 16,304 | 293.20 | 276.12 | 26.26 |
+| 32 | 75 | 2.57 | 66,375 | 447.51 | 152.58 | 16.28 |
+| 16 | 75 | 6.02 | 289,794 | 845.19 | 112.03 | 11.22 |
+| 8 | 75 | 11.22 | 879,397 | 1496.32 | 88.27 | 8.90 |
+| 4 | 75 | 18.03 | 2,433,131 | 2617.62 | 82.04 | 8.07 |
+| 2 | 75 | 31.37 | 6,109,678 | 4677.62 | 79.50 | 7.98 |
+| 0 | 75 | 50.06 | 15,905,870 | 8811.33 | 82.64 | 8.71 |
+| ∞ | – | – | – | – | 1337820.00 | 50513.60 |
+
+</details>
+
+Running `results_benchmark` regenerates this data locally — `data/table2/*.csv`
+(one CSV per scene) and one reference render per scene in `data/renders/*.ppm` —
+neither of which is committed (see `data/README.md`). Your timings will differ
+from the paper's; the structural columns should match.
+
+## Citation
+
+This repository accompanies the paper *"Complexity-Driven Pruning for Implicit
+Constructive Solid Geometry"*, currently under double-blind review. Author and
+venue details are withheld and will be added once the paper is de-anonymized.
+
+```bibtex
+@article{complexity_driven_pruning,
+  title   = {Complexity-Driven Pruning for Implicit Constructive Solid Geometry},
+  author  = {Anonymous},
+  journal = {Under review},
+  year    = {2026}
+}
+```
 
 ## License
 
