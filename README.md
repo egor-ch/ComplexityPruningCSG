@@ -261,21 +261,6 @@ Running `results_benchmark` regenerates this data locally — `data/table2/*.csv
 neither of which is committed (see `data/README.md`). Your timings will differ
 from the paper's; the structural columns should match.
 
-## Citation
-
-This repository accompanies the paper *"Complexity-Driven Pruning for Implicit
-Constructive Solid Geometry"*, currently under double-blind review. Author and
-venue details are withheld and will be added once the paper is de-anonymized.
-
-```bibtex
-@article{complexity_driven_pruning,
-  title   = {Complexity-Driven Pruning for Implicit Constructive Solid Geometry},
-  author  = {Anonymous},
-  journal = {Under review},
-  year    = {2026}
-}
-```
-
 ## License
 
 Released under the MIT License. See [LICENSE](LICENSE).
