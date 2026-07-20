@@ -1,6 +1,6 @@
-# Complexity-Driven Pruning for Implicit Constructive Solid Geometry
+# Complexity-Driven Construction of Sparse Hierarchies for Implicit Constructive Solid Geometry
 
-Reference implementation for the paper *"Complexity-Driven Pruning for Implicit
+Reference implementation for the paper *"Complexity-Driven Construction of Sparse Hierarchies for Implicit
 Constructive Solid Geometry"*.
 
 This is a single-threaded CPU reference that builds complexity-driven spatial
