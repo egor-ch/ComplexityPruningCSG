@@ -29,3 +29,9 @@ manuscript-tog-reviewed-final-clean.pdf
 # The paper's Table 2 lives in README.md and scene renders in doc/images/.
 *.ppm
 /data/table2/*.csv
+
+# Local exports from the gpu-export tooling (leaf dumps, .voxtree octrees,
+# scene JSON); large and not part of the paper's results.
+/data/leaves/
+/data/scenes/
+/data/voxtree/

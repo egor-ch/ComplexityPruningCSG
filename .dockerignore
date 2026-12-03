@@ -12,3 +12,6 @@ results/
 *.ppm
 manuscript-tog-reviewed-final-clean.pdf
 CLAUDE.md
+data/leaves/
+data/scenes/
+data/voxtree/
