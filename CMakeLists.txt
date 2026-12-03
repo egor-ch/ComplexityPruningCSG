@@ -84,6 +84,7 @@ endif()
 
 # Enable the deprecated feature-test macro for range-v3 library
 add_compile_definitions(__cpp_coroutines=201703L)
+add_compile_definitions("$<$<PLATFORM_ID:Darwin>:_LIBCPP_TEMPLATE_VIS=>")
 
 #
 # Arithmetic backends (interval / affine / revised-affine) are compiled once and shared

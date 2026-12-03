@@ -691,16 +691,24 @@ void run_scene() {
     }
 }
 
-// Case-insensitive substring match of `name` against any of the selectors.
+// Lower-cases a scene name and strips an optional "scene_" prefix, so that
+// "Gears", "gears" and "Scene_Gears" all refer to the same scene.
+inline std::string normalize_scene_name(std::string s) {
+    std::transform(s.begin(), s.end(), s.begin(),
+                   [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+    constexpr std::string_view prefix = "scene_";
+    if (s.starts_with(prefix)) {
+        s.erase(0, prefix.size());
+    }
+    return s;
+}
+
+// Case-insensitive exact match of `name` against any of the selectors (the
+// "Scene_" prefix is optional on both sides).
 inline bool name_matches(const std::string& name, const std::vector<std::string>& selectors) {
-    auto to_lower = [](std::string s) {
-        std::transform(s.begin(), s.end(), s.begin(),
-                       [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-        return s;
-    };
-    const std::string name_lc = to_lower(name);
+    const std::string name_norm = normalize_scene_name(name);
     for (const std::string& sel : selectors) {
-        if (name_lc.find(to_lower(sel)) != std::string::npos) {
+        if (name_norm == normalize_scene_name(sel)) {
             return true;
         }
     }
@@ -709,11 +717,15 @@ inline bool name_matches(const std::string& name, const std::vector<std::string>
 
 // The scenes benchmarked for Table 2, evaluated with the Boolean pruning
 // criterion and interval arithmetic (SimpleIF). Each is addressable on the
-// command line by (a case-insensitive substring of) its scene name.
+// command line by its exact scene name (case-insensitive, "Scene_" optional).
 template<class... Params>
 struct BenchmarkSuite {
     static void list(std::ostream& os) {
         ((os << "  " << std::string(Params::SceneType::name) << '\n'), ...);
+    }
+
+    static std::vector<std::string> names() {
+        return {std::string(Params::SceneType::name)...};
     }
 
     // Runs every scene whose name matches one of the selectors (or all scenes
@@ -751,8 +763,9 @@ int run_results_benchmark(int argc, char** argv) {
         if (arg == "-h" || arg == "--help") {
             std::cout << "Usage: results_benchmark [SCENE]...\n\n"
                          "Reproduces Table 2 of the paper. With no arguments, runs all\n"
-                         "scenes in sequence. Each SCENE is a case-insensitive substring\n"
-                         "matched against the scene names below; every matching scene runs.\n\n"
+                         "scenes in sequence. Each SCENE must be the exact name of one of\n"
+                         "the scenes below (case-insensitive; the \"Scene_\" prefix is\n"
+                         "optional).\n\n"
                          "Scenes:\n";
             BenchmarkScenes::list(std::cout);
             std::cout << "\nOptions:\n"
@@ -769,12 +782,18 @@ int run_results_benchmark(int argc, char** argv) {
         selectors.push_back(arg);
     }
 
-    const int ran = BenchmarkScenes::run(selectors);
-    if (ran == 0) {
-        std::cerr << "No scene matched the given selector(s). Available scenes:\n";
-        BenchmarkScenes::list(std::cerr);
-        return 1;
+    // Reject unknown scene names up front so a typo does not silently run
+    // nothing (or only the scenes that happened to be spelled right).
+    const std::vector<std::string> scene_names = BenchmarkScenes::names();
+    for (const std::string& sel : selectors) {
+        if (!name_matches(sel, scene_names)) {
+            std::cerr << "Unknown scene \"" << sel << "\". Available scenes:\n";
+            BenchmarkScenes::list(std::cerr);
+            return 1;
+        }
     }
+
+    BenchmarkScenes::run(selectors);
     return 0;
 }
 

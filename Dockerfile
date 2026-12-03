@@ -8,7 +8,7 @@
 #
 #   docker build -t csgp .
 #   docker run --rm csgp             # runs all scenes
-#   docker run --rm csgp Gears       # run a subset (scenes matching "Gears")
+#   docker run --rm csgp Gears       # run a single scene
 #
 # Note: the full six-scene sweep is memory-hungry (the ManySpheres scene needs
 # well over 8 GB). Give the container enough RAM, e.g. `docker run --memory=16g`,

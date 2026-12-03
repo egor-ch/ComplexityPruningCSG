@@ -103,7 +103,7 @@ build):
 ```
 docker build -t csgp .
 docker run --rm csgp             # runs all scenes
-docker run --rm csgp Gears       # run a subset (scenes matching "Gears")
+docker run --rm csgp Gears       # run a single scene
 ```
 
 Memory-heavy runs need more RAM than Docker's default; raise it with `--memory`,
@@ -135,7 +135,7 @@ cmake --build build --target benchmarks -j
 ```
 
 Run it with no arguments to run all six scenes, or name one or more scenes
-(matched case-insensitively as a substring) to run a subset:
+(exact names, case-insensitive, `Scene_` prefix optional) to run a subset:
 
 ```
 ./build/Release/benchmarks/results_benchmark                 # all scenes
