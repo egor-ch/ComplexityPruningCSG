@@ -598,32 +598,6 @@ struct SceneBretzel {
 };
 
 template<class RetT>
-struct SceneLipschitzTest {
-    static constexpr std::string_view name{"Scene_LipschitzTest"};
-    static constexpr int dim = 3;
-    static constexpr int f_dim = 3;
-    static constexpr int threshold = 0;
-    static constexpr int level_max = 6;
-
-    const Domain<dim> domain = {
-        DomainRetT{-2.0, 2.0}, DomainRetT{-2.0, 2.0}, DomainRetT{-2.0, 2.0}};
-    const renderer::Image image{300, 300};
-    const renderer::Viewport viewport{1, 1};
-
-    FRepExpression<RetT, f_dim> create() {
-        static const auto scene_data = lipschitz::deserialize_scene<RetT>(
-            std::filesystem::path(PROJECT_SOURCE_DIR) / "LipschitzPruning/scenes/test.json");
-        return scene_data.expression;
-    }
-
-    void set_camera(renderer::Camera& camera) const {
-        camera.translate({0, 0, 3});
-        camera.rotate({1, 0, 0}, std::numbers::pi / 4.0);
-        camera.rotate({0, 0, 1}, -std::numbers::pi / 4.0);
-    }
-};
-
-template<class RetT>
 struct SceneTrees {
     static constexpr std::string_view name{"Scene_Trees"};
     static constexpr int dim = 3;

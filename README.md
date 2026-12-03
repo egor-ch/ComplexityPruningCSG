@@ -9,7 +9,7 @@ voxel using guaranteed range bounds (interval / affine / revised-affine
 arithmetic), and octree subdivision is terminated once the *local complexity* of
 the pruned expression drops below a user-defined threshold `L_t`. It implements
 the three pruning criteria compared in the paper — Boolean (sign-preserving),
-Keeter, and Lipschitz (value-preserving) — behind a single criterion-agnostic
+tape [[2020]](https://doi.org/10.1145/3386569.3392429), and Lipschitz (value-preserving) [[2025]](https://doi.org/10.1111/cgf.70057) — behind a single criterion-agnostic
 pruning pass, plus first-hit ray-casting for visualization.
 
 ## Scenes
@@ -93,8 +93,13 @@ conan build . --build=missing
 Without Conan (dependencies must be installed manually):
 
 ```
-mkdir build && cd build && cmake .. && cmake --build . -j
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
 ```
+
+Pass `-DCMAKE_BUILD_TYPE=Release` explicitly: in a git checkout the build type
+otherwise defaults to `Debug`, which is unoptimized and makes the benchmarks
+far slower than the reported timings.
 
 With Docker (a self-contained build on a pinned toolchain; no local Conan, Boost,
 or compiler needed — the image bundles them and runs the unit tests during the
@@ -127,9 +132,11 @@ cmake --build build/Release --target benchmarks -j
 ./build/Release/benchmarks/results_benchmark
 ```
 
-Without Conan, the manual build tree is used instead:
+Without Conan, the manual build tree is used instead (configured as Release, as
+shown in [Building](#building)):
 
 ```
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --target benchmarks -j
 ./build/benchmarks/results_benchmark
 ```
