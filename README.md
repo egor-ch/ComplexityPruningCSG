@@ -152,6 +152,16 @@ Run it with no arguments to run all six scenes, or name one or more scenes
 ./build/Release/benchmarks/results_benchmark --help          # usage
 ```
 
+The pruning criterion defaults to `boolean`, the criterion used for Table 2.
+Select another with `-c` / `--criterion` (`boolean`, `tape`, or `lipschitz`);
+non-Boolean runs write their CSV and render with a `_<criterion>` suffix (e.g.
+`Scene_Gears_lipschitz.csv`), so they do not overwrite the Table 2 outputs:
+
+```
+./build/Release/benchmarks/results_benchmark --criterion lipschitz Gears
+./build/Release/benchmarks/results_benchmark -c tape                 # all scenes
+```
+
 Each run also saves one render per scene.
 `Scene_ManySpheres` is the most memory-hungry (well over 8 GB), so run scenes
 individually if you are memory-constrained. The render shading is set via

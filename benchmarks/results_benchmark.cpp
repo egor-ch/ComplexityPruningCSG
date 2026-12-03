@@ -15,6 +15,7 @@
 #include <iostream>
 #include <numbers>
 #include <numeric>
+#include <optional>
 #include <ostream>
 #include <random>
 #include <sstream>
@@ -142,10 +143,34 @@ constexpr bool pruning_is_lipschitz(PruningCriterion m) { return m == PruningCri
 constexpr const char* pruning_criterion_name(PruningCriterion m) {
     switch (m) {
         case PruningCriterion::Boolean: return "Boolean";
-        case PruningCriterion::Keeter: return "Keeter";
+        case PruningCriterion::Keeter: return "Tape"; // shown to users as "tape"
         case PruningCriterion::Lipschitz: return "Lipschitz";
     }
     return "unknown";
+}
+
+// Parses a pruning criterion name given on the command line (case-insensitive).
+inline std::optional<PruningCriterion> parse_pruning_criterion(std::string value) {
+    std::transform(value.begin(), value.end(), value.begin(),
+                   [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+    if (value == "boolean") return PruningCriterion::Boolean;
+    if (value == "tape") return PruningCriterion::Keeter;
+    if (value == "lipschitz") return PruningCriterion::Lipschitz;
+    return std::nullopt;
+}
+
+// Base name for a scene's output files (Table 2 CSV and render). The default
+// Boolean criterion keeps the plain scene name, so the Table 2 outputs are
+// unchanged; other criteria get a suffix so they do not overwrite them.
+inline std::string output_stem(std::string_view scene_name, PruningCriterion criterion) {
+    std::string stem(scene_name);
+    if (criterion != PruningCriterion::Boolean) {
+        std::string suffix = pruning_criterion_name(criterion);
+        std::transform(suffix.begin(), suffix.end(), suffix.begin(),
+                       [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+        stem += "_" + suffix;
+    }
+    return stem;
 }
 
 template<class RetT, template<class> class SceneT, auto Mode, PruningCriterion Pruning>
@@ -214,6 +239,7 @@ void run_scene() {
     // constexpr bool use_keeter = pruning_uses_keeter(pruning_criterion);
     // constexpr bool is_Lipschitz = pruning_is_lipschitz(pruning_criterion);
     const char* pruning_name = pruning_criterion_name(pruning_criterion);
+    const std::string output_name = output_stem(scene.name, pruning_criterion);
 
     constexpr bool filter_by_nonzero_rpn = false; // true = time only non-zero-RPN-length leaves
     constexpr auto compression_mode = Params::compression_mode;
@@ -632,7 +658,7 @@ void run_scene() {
             std::ofstream image_out;
             if (save_image_now)
                 image_out =
-                    open_ofstream(render_image_path(scene.name, render_shading_tag(render_shading)));
+                    open_ofstream(render_image_path(output_name, render_shading_tag(render_shading)));
 
             renderer::Camera::RenderProfiling render_profiling{};
             if (render_shading == RenderShadingMode::Presentation) {
@@ -684,7 +710,7 @@ void run_scene() {
         // Write the per-scene Table 2 CSV into the repository's data/ folder.
         const std::string out_file_path =
             (std::filesystem::path(PROJECT_SOURCE_DIR) / "data" / "table2" /
-             (std::string(scene.name) + ".csv"))
+             (output_name + ".csv"))
                 .string();
         std::ofstream out_file = open_ofstream(out_file_path);
         out_file << test_utils::table_rows_to_csv(kResultsTableColumns, table_rows);
@@ -715,53 +741,69 @@ inline bool name_matches(const std::string& name, const std::vector<std::string>
     return false;
 }
 
-// The scenes benchmarked for Table 2, evaluated with the Boolean pruning
-// criterion and interval arithmetic (SimpleIF). Each is addressable on the
-// command line by its exact scene name (case-insensitive, "Scene_" optional).
-template<class... Params>
+// Interval arithmetic (SimpleIF) used for every benchmarked scene.
+using BenchmarkRetT = arithmetic::SimpleIF;
+
+// Runs one scene with the pruning criterion chosen at runtime. The criterion
+// is a compile-time parameter of VoxelTree and the renderer, so each scene is
+// instantiated once per criterion and dispatched here.
+template<template<class> class SceneT>
+void run_scene_with_criterion(PruningCriterion criterion) {
+    switch (criterion) {
+        case PruningCriterion::Boolean:
+            run_scene<VoxelTreeParamsIndices<BenchmarkRetT, SceneT, PruningCriterion::Boolean>>();
+            break;
+        case PruningCriterion::Keeter:
+            run_scene<VoxelTreeParamsIndices<BenchmarkRetT, SceneT, PruningCriterion::Keeter>>();
+            break;
+        case PruningCriterion::Lipschitz:
+            run_scene<VoxelTreeParamsIndices<BenchmarkRetT, SceneT, PruningCriterion::Lipschitz>>();
+            break;
+    }
+}
+
+// The scenes benchmarked for Table 2, evaluated with interval arithmetic
+// (SimpleIF) and, by default, the Boolean pruning criterion. Each is
+// addressable on the command line by its exact scene name (case-insensitive,
+// "Scene_" optional).
+template<template<class> class... Scenes>
 struct BenchmarkSuite {
     static void list(std::ostream& os) {
-        ((os << "  " << std::string(Params::SceneType::name) << '\n'), ...);
+        ((os << "  " << std::string(Scenes<BenchmarkRetT>::name) << '\n'), ...);
     }
 
     static std::vector<std::string> names() {
-        return {std::string(Params::SceneType::name)...};
+        return {std::string(Scenes<BenchmarkRetT>::name)...};
     }
 
     // Runs every scene whose name matches one of the selectors (or all scenes
-    // when no selector is given). Returns the number of scenes run.
-    static int run(const std::vector<std::string>& selectors) {
-        int ran = 0;
-        (run_one<Params>(selectors, ran), ...);
-        return ran;
+    // when no selector is given) with the given pruning criterion.
+    static void run(const std::vector<std::string>& selectors, PruningCriterion criterion) {
+        (run_one<Scenes>(selectors, criterion), ...);
     }
 
 private:
-    template<class P>
-    static void run_one(const std::vector<std::string>& selectors, int& ran) {
-        if (selectors.empty() || name_matches(std::string(P::SceneType::name), selectors)) {
-            run_scene<P>();
-            ++ran;
+    template<template<class> class SceneT>
+    static void run_one(const std::vector<std::string>& selectors, PruningCriterion criterion) {
+        if (selectors.empty() ||
+            name_matches(std::string(SceneT<BenchmarkRetT>::name), selectors)) {
+            run_scene_with_criterion<SceneT>(criterion);
         }
     }
 };
 
 using BenchmarkScenes = BenchmarkSuite<
-    VoxelTreeParamsIndices<arithmetic::SimpleIF, SceneGears, PruningCriterion::Boolean>,
-    VoxelTreeParamsIndices<arithmetic::SimpleIF, SceneMolecule, PruningCriterion::Boolean>,
-    VoxelTreeParamsIndices<arithmetic::SimpleIF, SceneTrees, PruningCriterion::Boolean>,
-    VoxelTreeParamsIndices<arithmetic::SimpleIF, SceneManySpheres, PruningCriterion::Boolean>,
-    VoxelTreeParamsIndices<arithmetic::SimpleIF, SceneManyGears, PruningCriterion::Boolean>,
-    VoxelTreeParamsIndices<arithmetic::SimpleIF, SceneMonument, PruningCriterion::Boolean>>;
+    SceneGears, SceneMolecule, SceneTrees, SceneManySpheres, SceneManyGears, SceneMonument>;
 
 } // namespace
 
 int run_results_benchmark(int argc, char** argv) {
     std::vector<std::string> selectors;
+    PruningCriterion criterion = PruningCriterion::Boolean;
     for (int i = 1; i < argc; ++i) {
         const std::string arg = argv[i];
         if (arg == "-h" || arg == "--help") {
-            std::cout << "Usage: results_benchmark [SCENE]...\n\n"
+            std::cout << "Usage: results_benchmark [-c CRITERION] [SCENE]...\n\n"
                          "Reproduces Table 2 of the paper. With no arguments, runs all\n"
                          "scenes in sequence. Each SCENE must be the exact name of one of\n"
                          "the scenes below (case-insensitive; the \"Scene_\" prefix is\n"
@@ -769,6 +811,10 @@ int run_results_benchmark(int argc, char** argv) {
                          "Scenes:\n";
             BenchmarkScenes::list(std::cout);
             std::cout << "\nOptions:\n"
+                         "  -c, --criterion CRITERION\n"
+                         "                pruning criterion: boolean (default, as in\n"
+                         "                Table 2), tape, or lipschitz. Non-Boolean runs\n"
+                         "                write their outputs with a _<criterion> suffix.\n"
                          "  -l, --list    list the scene names and exit\n"
                          "  -h, --help    show this help and exit\n\n"
                          "The render shading is selected via the CSGP_RENDER_SHADING\n"
@@ -778,6 +824,26 @@ int run_results_benchmark(int argc, char** argv) {
         if (arg == "-l" || arg == "--list") {
             BenchmarkScenes::list(std::cout);
             return 0;
+        }
+        if (arg == "-c" || arg == "--criterion" || arg.starts_with("--criterion=")) {
+            std::string value;
+            if (arg.starts_with("--criterion=")) {
+                value = arg.substr(std::string_view("--criterion=").size());
+            } else if (i + 1 < argc) {
+                value = argv[++i];
+            } else {
+                std::cerr << "Missing value for " << arg
+                          << " (expected boolean, tape, or lipschitz).\n";
+                return 1;
+            }
+            const std::optional<PruningCriterion> parsed = parse_pruning_criterion(value);
+            if (!parsed) {
+                std::cerr << "Unknown pruning criterion \"" << value
+                          << "\" (expected boolean, tape, or lipschitz).\n";
+                return 1;
+            }
+            criterion = *parsed;
+            continue;
         }
         selectors.push_back(arg);
     }
@@ -793,7 +859,7 @@ int run_results_benchmark(int argc, char** argv) {
         }
     }
 
-    BenchmarkScenes::run(selectors);
+    BenchmarkScenes::run(selectors, criterion);
     return 0;
 }
 
