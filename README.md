@@ -9,8 +9,10 @@ voxel using guaranteed range bounds (interval / affine / revised-affine
 arithmetic), and octree subdivision is terminated once the *local complexity* of
 the pruned expression drops below a user-defined threshold `L_t`. It implements
 the three pruning criteria compared in the paper — Boolean (sign-preserving),
-tape [[2020]](https://doi.org/10.1145/3386569.3392429), and Lipschitz (value-preserving) [[2025]](https://doi.org/10.1111/cgf.70057) — behind a single criterion-agnostic
-pruning pass, plus first-hit ray-casting for visualization.
+and tape (Keeter [[2020]](https://doi.org/10.1145/3386569.3392429)) and Lipschitz
+(Barbier et al. [[2025]](https://doi.org/10.1111/cgf.70057)), both value-preserving —
+behind a single criterion-agnostic pruning pass, plus first-hit ray-casting for visualization.
+
 
 ## Scenes
 
